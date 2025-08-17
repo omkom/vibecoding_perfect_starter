@@ -16,7 +16,6 @@ const log = (message, color = COLORS.RESET) => {
 
 const generateIntelligentCommitMessage = () => {
   try {
-    const statusOutput = execSync('git status --porcelain', { encoding: 'utf8' });
     const diffOutput = execSync('git diff --cached --name-only', { encoding: 'utf8' });
     
     const files = diffOutput.trim().split('\n').filter(Boolean);

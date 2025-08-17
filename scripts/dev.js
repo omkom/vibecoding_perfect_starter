@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const { spawn } = require('child_process');
 
 const COLORS = {
   GREEN: '\x1b[32m',
@@ -35,8 +33,8 @@ ${COLORS.RESET}`);
   log(`  ${COLORS.BLUE}npm run quality${COLORS.RESET}      - Run all quality checks`);
   
   log(`\n${COLORS.MAGENTA}🤖 AI Assistant Ready:${COLORS.RESET}`);
-  log(`  Use Claude Code CLI for seamless AI collaboration`);
-  log(`  All workflows are optimized for AI-assisted development`);
+  log('  Use Claude Code CLI for seamless AI collaboration');
+  log('  All workflows are optimized for AI-assisted development');
   
   log(`\n${COLORS.GREEN}🎉 Happy Coding with AI!${COLORS.RESET}\n`);
 };

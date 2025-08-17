@@ -53,7 +53,7 @@ const generateTestForFile = (filePath) => {
   const importPath = path.relative(path.dirname(testPath), filePath).replace(/\.(js|ts)$/, '');
   
   const testContent = `// Auto-generated test for ${fileName}
-const ${fileName} = require('${importPath.startsWith('.') ? importPath : './' + importPath}');
+const ${fileName} = require('${importPath.startsWith('.') ? importPath : `./${importPath}`}');
 
 describe('${fileName}', () => {
   test('should be defined', () => {
@@ -94,14 +94,14 @@ const main = () => {
   // Ensure tests directory exists
   if (!fs.existsSync('./tests')) {
     fs.mkdirSync('./tests', { recursive: true });
-    log(`📁 Created tests directory`, COLORS.GREEN);
+    log('📁 Created tests directory', COLORS.GREEN);
   }
   
   // Find all source files
   const sourceFiles = findSourceFiles();
   
   if (sourceFiles.length === 0) {
-    log(`📝 No source files found. Creating example test structure...`, COLORS.YELLOW);
+    log('📝 No source files found. Creating example test structure...', COLORS.YELLOW);
     
     // Create basic test structure
     const exampleTest = `// VibeCoding Perfect Starter - Example Test
@@ -126,7 +126,7 @@ describe('VibeCoding Starter', () => {
 `;
     
     fs.writeFileSync('./tests/starter.test.js', exampleTest);
-    log(`✅ Created example test: ./tests/starter.test.js`, COLORS.GREEN);
+    log('✅ Created example test: ./tests/starter.test.js', COLORS.GREEN);
     return;
   }
   
@@ -144,9 +144,9 @@ describe('VibeCoding Starter', () => {
   
   if (generated > 0) {
     log(`\n${COLORS.BLUE}💡 Next steps:${COLORS.RESET}`);
-    log(`1. Review generated tests and add specific test cases`);
-    log(`2. Run tests: npm test`);
-    log(`3. Update test coverage: npm run test`);
+    log('1. Review generated tests and add specific test cases');
+    log('2. Run tests: npm test');
+    log('3. Update test coverage: npm run test');
   }
 };
 

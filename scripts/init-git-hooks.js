@@ -2,7 +2,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
 
 const COLORS = {
   GREEN: '\x1b[32m',
@@ -38,7 +37,7 @@ fi
 
 # Check for secrets (basic check)
 echo "🔒 Checking for potential secrets..."
-if git diff --cached --name-only | xargs grep -l "password\|secret\|key\|token" 2>/dev/null; then
+if git diff --cached --name-only | xargs grep -l "password|secret|key|token" 2>/dev/null; then
   echo "⚠️  Potential secrets detected. Please review your changes."
 fi
 
@@ -90,11 +89,11 @@ const main = () => {
   
   try {
     if (createPreCommitHook()) {
-      log(`✅ Pre-commit hook installed`, COLORS.GREEN);
+      log('✅ Pre-commit hook installed', COLORS.GREEN);
     }
     
     if (createPrePushHook()) {
-      log(`✅ Pre-push hook installed`, COLORS.GREEN);
+      log('✅ Pre-push hook installed', COLORS.GREEN);
     }
     
     log(`\n${COLORS.GREEN}🎉 Git hooks initialized successfully!${COLORS.RESET}`);

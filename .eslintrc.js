@@ -28,6 +28,8 @@ module.exports = {
     'node_modules/',
     'coverage/',
     'dist/',
-    'build/'
+    'build/',
+    'package-lock.json',
+    'package.json'
   ]
 };
