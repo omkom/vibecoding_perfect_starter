@@ -1,0 +1,51 @@
+{
+  "name": "vibecoding-perfect-starter",
+  "version": "1.0.0",
+  "description": "The ultimate AI-powered development boilerplate for seamless coding with Claude and future AI assistants",
+  "main": "index.js",
+  "scripts": {
+    "setup": "npm install && npm run init-hooks",
+    "dev": "node scripts/dev.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "generate-tests": "node scripts/generate-tests.js",
+    "lint": "eslint . --ext .js,.ts,.json --fix",
+    "format": "prettier --write .",
+    "quality": "npm run lint && npm run test && npm run build",
+    "build": "echo 'Build successful'",
+    "vibe": "node scripts/vibe-workflow.js",
+    "auto-commit": "node scripts/auto-commit.js",
+    "init-hooks": "node scripts/init-git-hooks.js",
+    "deploy": "npm run quality && git push origin main"
+  },
+  "keywords": [
+    "ai",
+    "claude",
+    "boilerplate",
+    "starter",
+    "automation",
+    "development",
+    "workflow"
+  ],
+  "author": "omkom",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:omkom/vibecoding_perfect_starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omkom/vibecoding_perfect_starter/issues"
+  },
+  "homepage": "https://github.com/omkom/vibecoding_perfect_starter#readme",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.24"
+  },
+  "dependencies": {
+    "conventional-commit-types": "^3.0.0",
+    "simple-git": "^3.22.0"
+  }
+}
