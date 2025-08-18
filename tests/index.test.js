@@ -41,4 +41,37 @@ describe('VibeCodingStarter', () => {
     expect(instance).toBeInstanceOf(VibeCodingStarter);
     expect(instance.isReady()).toBe(true);
   });
+
+  test('should provide access to AI components', () => {
+    starter.init();
+    expect(starter.getMetaAgent()).toBeDefined();
+    expect(starter.getAgentLeader()).toBeDefined();
+    expect(starter.getPromptEngineer()).toBeDefined();
+  });
+
+  test('should generate enterprise prompts', () => {
+    starter.init();
+    const prompt = starter.generateEnterprisePrompt('vibe-coding', {
+      mission: 'Test mission',
+      requirements: 'Test requirements'
+    }, 'enterprise context');
+    
+    expect(prompt.enterprise).toBe(true);
+    expect(prompt.prompt).toContain('Test mission');
+  });
+
+  test('should orchestrate AI projects', () => {
+    starter.init();
+    const result = starter.orchestrateAIProject({
+      id: 'test',
+      name: 'Test Project',
+      complexity: 'high',
+      requirements: ['req1'],
+      description: 'Test enterprise AI project'
+    });
+    
+    expect(result.ready).toBe(true);
+    expect(result.analysis).toBeDefined();
+    expect(result.execution).toBeDefined();
+  });
 });

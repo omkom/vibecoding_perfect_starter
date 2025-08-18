@@ -8,14 +8,20 @@
     "dev": "node scripts/dev.js",
     "test": "jest --coverage",
     "test:watch": "jest --watch",
+    "test:gen": "node scripts/generate-tests.js",
     "generate-tests": "node scripts/generate-tests.js",
     "lint": "eslint . --ext .js,.ts,.json --fix",
     "format": "prettier --write .",
     "quality": "npm run lint && npm run test && npm run build",
     "build": "echo 'Build successful'",
     "vibe": "node scripts/vibe-workflow.js",
+    "ai-vibe": "node scripts/ai-vibe-workflow.js",
     "auto-commit": "node scripts/auto-commit.js",
     "init-hooks": "node scripts/init-git-hooks.js",
+    "cli": "node scripts/vibe-cli.js",
+    "flow": "node scripts/vibe-workflow.js",
+    "analyze": "node scripts/ai-vibe-workflow.js",
+    "orchestrate": "node -e \"const {createWorkflowOrchestrator} = require('./src/workflow-orchestrator'); createWorkflowOrchestrator().getWorkflowStatus();\"",
     "deploy": "npm run quality && git push origin main"
   },
   "keywords": [
@@ -47,5 +53,8 @@
   "dependencies": {
     "conventional-commit-types": "^3.0.0",
     "simple-git": "^3.22.0"
+  },
+  "bin": {
+    "vibe": "./scripts/vibe-cli.js"
   }
 }

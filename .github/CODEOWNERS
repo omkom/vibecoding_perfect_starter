@@ -1,0 +1,32 @@
+# VibeCoding Perfect Starter - Code Owners
+
+# Global owners for all files
+* @omkom
+
+# AI Components - require expert review
+/src/meta-ai-agent.js @omkom
+/src/ai-agent-leader.js @omkom  
+/src/prompt-engineer.js @omkom
+/src/workflow-orchestrator.js @omkom
+
+# Core workflow automation
+/scripts/vibe-workflow.js @omkom
+/scripts/ai-vibe-workflow.js @omkom
+/scripts/auto-commit.js @omkom
+
+# Documentation and configuration
+/README.md @omkom
+/CLAUDE.md @omkom
+/.claude/ @omkom
+/package.json @omkom
+
+# GitHub Actions and CI/CD
+/.github/ @omkom
+
+# Tests - maintain quality standards
+/tests/ @omkom
+
+# Configuration files - security critical
+/.env* @omkom
+/vibe.config.js @omkom
+/jest.config.js @omkom

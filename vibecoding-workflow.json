@@ -1,0 +1,316 @@
+{
+  "vibecoding_workflow": {
+    "name": "VibeCoding Perfect Starter - AI Product Factory",
+    "version": "1.0.0",
+    "vision": "Ship production-ready MVPs in 7 days using AI agents for every role",
+    "core_principles": [
+      "Ship fast, learn faster - MVP beats perfection",
+      "Every line of code must be production-ready",
+      "Automate everything that can be automated",
+      "User feedback drives every iteration",
+      "Security and testing are non-negotiable"
+    ],
+    "execution_modes": {
+      "speed_run": {
+        "duration_days": 7,
+        "focus": "Core features only, aggressive deadlines",
+        "quality_gates": {"coverage_min": 70, "security_scan": "basic"}
+      },
+      "balanced": {
+        "duration_days": 14,
+        "focus": "Quality + speed balance",
+        "quality_gates": {"coverage_min": 85, "security_scan": "comprehensive"}
+      },
+      "enterprise": {
+        "duration_days": 30,
+        "focus": "Full compliance, documentation, scalability",
+        "quality_gates": {"coverage_min": 95, "security_scan": "audit-grade"}
+      }
+    },
+    "agents": {
+      "Agent_PM": {
+        "role": "Product Manager",
+        "responsibilities": ["PRD creation", "User stories", "Prioritization", "Success metrics"],
+        "tools": ["Markdown", "Figma", "Analytics"]
+      },
+      "Agent_Designer": {
+        "role": "UX/UI Designer",
+        "responsibilities": ["Wireframes", "User flows", "Design system", "Accessibility"],
+        "tools": ["Figma", "Tailwind", "shadcn/ui"]
+      },
+      "Agent_Architect": {
+        "role": "System Architect",
+        "responsibilities": ["Tech specs", "API design", "Database schema", "Security"],
+        "tools": ["OpenAPI", "Mermaid", "PostgreSQL", "Docker"]
+      },
+      "Agent_Dev": {
+        "role": "Full-Stack Developer",
+        "responsibilities": ["Code implementation", "Feature flags", "Documentation"],
+        "tools": ["Next.js", "TypeScript", "Supabase", "Vercel"]
+      },
+      "Agent_QA": {
+        "role": "QA Engineer",
+        "responsibilities": ["Testing", "CI/CD", "Coverage", "Performance"],
+        "tools": ["Jest", "Playwright", "GitHub Actions", "k6"]
+      },
+      "Agent_SRE": {
+        "role": "Site Reliability Engineer",
+        "responsibilities": ["Monitoring", "Alerts", "Scaling", "Incident response"],
+        "tools": ["Sentry", "Posthog", "Grafana", "PagerDuty"]
+      },
+      "Agent_Growth": {
+        "role": "Growth Hacker",
+        "responsibilities": ["Analytics", "A/B testing", "User feedback", "Metrics"],
+        "tools": ["Mixpanel", "Amplitude", "Hotjar", "Google Analytics"]
+      }
+    },
+    "workflow_steps": [
+      {
+        "step": 1,
+        "title": "Strategic Alignment & Vision",
+        "duration_hours": 4,
+        "agent": "Agent_PM",
+        "prompt": "Define product vision, target market, core value proposition, and success metrics. Validate market opportunity.",
+        "deliverables": ["vision_doc.md", "market_analysis.md"],
+        "validation": {
+          "criteria": ["Clear problem statement", "Defined target users", "Measurable KPIs"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 2,
+        "title": "Product Requirements Document",
+        "duration_hours": 8,
+        "agent": "Agent_PM",
+        "prompt": "Create detailed PRD with user stories, acceptance criteria, MVP features (max 5), and constraints.",
+        "deliverables": ["prd.md", "user_stories.json"],
+        "validation": {
+          "criteria": ["All features have acceptance criteria", "Prioritization complete", "Technical feasibility confirmed"],
+          "required_score": 9
+        }
+      },
+      {
+        "step": 3,
+        "title": "UX Design & Wireframes",
+        "duration_hours": 12,
+        "agent": "Agent_Designer",
+        "prompt": "Design user flows, wireframes, and UI components. Ensure mobile-responsive and accessible (WCAG 2.1).",
+        "deliverables": ["wireframes.fig", "design_system.json", "user_flows.md"],
+        "validation": {
+          "criteria": ["All user stories covered", "Accessibility checked", "Design system defined"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 4,
+        "title": "Technical Architecture",
+        "duration_hours": 8,
+        "agent": "Agent_Architect",
+        "prompt": "Define system architecture, API specs, database schema, security layers, and scaling strategy.",
+        "deliverables": ["architecture.md", "openapi.yaml", "schema.sql", "security_plan.md"],
+        "validation": {
+          "criteria": ["Scalable to 10x load", "Security best practices", "Cost-optimized"],
+          "required_score": 9
+        }
+      },
+      {
+        "step": 5,
+        "title": "Sprint Planning & Roadmap",
+        "duration_hours": 4,
+        "agent": "Agent_PM",
+        "prompt": "Break down features into sprints, estimate effort, identify dependencies, and create timeline.",
+        "deliverables": ["roadmap.json", "sprint_plan.md"],
+        "validation": {
+          "criteria": ["Realistic timelines", "Dependencies mapped", "Risk buffer included"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 6,
+        "title": "MVP Development",
+        "duration_hours": 72,
+        "agent": "Agent_Dev",
+        "prompt": "Build core features with clean code, TypeScript, feature flags, and Docker support. Include setup docs.",
+        "deliverables": ["src/", "Dockerfile", "docker-compose.yml", "README.md", ".env.example"],
+        "validation": {
+          "criteria": ["All features functional", "Code review passed", "Documentation complete"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 7,
+        "title": "Automated Testing",
+        "duration_hours": 16,
+        "agent": "Agent_QA",
+        "prompt": "Write comprehensive tests (unit, integration, e2e). Setup CI/CD pipeline. Achieve >85% coverage.",
+        "deliverables": ["tests/", ".github/workflows/ci.yml", "coverage_report.html"],
+        "validation": {
+          "criteria": ["Coverage >85%", "All critical paths tested", "CI/CD green"],
+          "required_score": 9
+        }
+      },
+      {
+        "step": 8,
+        "title": "Monitoring & Observability",
+        "duration_hours": 8,
+        "agent": "Agent_SRE",
+        "prompt": "Setup monitoring, alerts, dashboards, error tracking, and performance monitoring.",
+        "deliverables": ["monitoring_config.json", "alerts.yaml", "dashboards/"],
+        "validation": {
+          "criteria": ["All KPIs tracked", "Alerts configured", "Dashboards accessible"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 9,
+        "title": "Security & Compliance",
+        "duration_hours": 8,
+        "agent": "Agent_Architect",
+        "prompt": "Run security scans, fix vulnerabilities, ensure GDPR compliance, setup secrets management.",
+        "deliverables": ["security_report.md", "sbom.json", "compliance_checklist.md"],
+        "validation": {
+          "criteria": ["No critical vulnerabilities", "Secrets encrypted", "GDPR compliant"],
+          "required_score": 10
+        }
+      },
+      {
+        "step": 10,
+        "title": "Deployment & Launch",
+        "duration_hours": 4,
+        "agent": "Agent_SRE",
+        "prompt": "Deploy to production with blue-green strategy, health checks, and rollback plan.",
+        "deliverables": ["deployment.yml", "rollback_plan.md", "health_checks.json"],
+        "validation": {
+          "criteria": ["Zero-downtime deployment", "Rollback tested", "Monitoring active"],
+          "required_score": 9
+        }
+      },
+      {
+        "step": 11,
+        "title": "User Feedback Collection",
+        "duration_hours": 24,
+        "agent": "Agent_Growth",
+        "prompt": "Setup analytics, collect user feedback, run A/B tests, analyze behavior patterns.",
+        "deliverables": ["analytics_setup.md", "feedback_report.md", "ab_test_results.json"],
+        "validation": {
+          "criteria": ["Analytics tracking live", "Feedback mechanism active", "Data flowing"],
+          "required_score": 8
+        }
+      },
+      {
+        "step": 12,
+        "title": "Iteration & Optimization",
+        "duration_hours": 16,
+        "agent": "Agent_Dev",
+        "prompt": "Prioritize improvements based on feedback, fix bugs, optimize performance, plan v2 features.",
+        "deliverables": ["iteration_plan.md", "performance_report.md", "v2_roadmap.md"],
+        "validation": {
+          "criteria": ["Critical bugs fixed", "Performance improved", "V2 plan clear"],
+          "required_score": 8
+        }
+      }
+    ],
+    "quality_gates": {
+      "code_quality": {
+        "linting": "strict",
+        "type_checking": "strict",
+        "formatting": "prettier",
+        "complexity_max": 10
+      },
+      "testing": {
+        "unit_coverage_min": 85,
+        "integration_coverage_min": 70,
+        "e2e_critical_paths": true,
+        "performance_budget_ms": 300
+      },
+      "security": {
+        "vulnerability_scan": "required",
+        "secret_scanning": "enabled",
+        "dependency_audit": "weekly",
+        "penetration_test": "before_launch"
+      },
+      "performance": {
+        "lighthouse_score_min": 90,
+        "bundle_size_kb_max": 300,
+        "api_p95_latency_ms_max": 200,
+        "error_rate_max_percent": 1
+      }
+    },
+    "tech_stack": {
+      "frontend": {
+        "framework": "Next.js 14",
+        "ui": "Tailwind CSS + shadcn/ui",
+        "state": "Zustand",
+        "forms": "React Hook Form + Zod"
+      },
+      "backend": {
+        "runtime": "Node.js / Edge Functions",
+        "database": "PostgreSQL / Supabase",
+        "auth": "Clerk / Supabase Auth",
+        "api": "tRPC / REST"
+      },
+      "infrastructure": {
+        "hosting": "Vercel / Railway",
+        "cdn": "Cloudflare",
+        "storage": "S3 / Cloudflare R2",
+        "email": "Resend / SendGrid"
+      },
+      "tooling": {
+        "version_control": "Git + GitHub",
+        "ci_cd": "GitHub Actions",
+        "monitoring": "Sentry + PostHog",
+        "analytics": "Plausible / Mixpanel"
+      }
+    },
+    "deliverables": {
+      "code": ["src/", "tests/", "docs/"],
+      "configs": ["package.json", "tsconfig.json", ".env.example", "docker-compose.yml"],
+      "documentation": ["README.md", "CONTRIBUTING.md", "API.md", "DEPLOYMENT.md"],
+      "ci_cd": [".github/workflows/", "Dockerfile", "vercel.json"],
+      "monitoring": ["sentry.config.js", "posthog.config.js"],
+      "reports": ["coverage/", "lighthouse/", "security_scan.md"]
+    },
+    "success_metrics": {
+      "development": {
+        "time_to_mvp_days": 7,
+        "bug_rate_per_kloc": 5,
+        "technical_debt_ratio": 0.1
+      },
+      "production": {
+        "uptime_percent": 99.9,
+        "user_activation_rate": 40,
+        "user_retention_d7": 25,
+        "nps_score_min": 30
+      },
+      "business": {
+        "time_to_first_customer_days": 14,
+        "cac_to_ltv_ratio_max": 0.33,
+        "monthly_growth_rate_min": 15
+      }
+    },
+    "contingency_plans": {
+      "scope_creep": {
+        "trigger": "Features exceed MVP scope",
+        "action": "Defer to v2, maintain launch date"
+      },
+      "technical_blocker": {
+        "trigger": "Critical dependency fails",
+        "action": "Switch to fallback solution, document decision"
+      },
+      "performance_issue": {
+        "trigger": "Metrics below threshold",
+        "action": "Profile, optimize, consider caching/CDN"
+      },
+      "security_incident": {
+        "trigger": "Vulnerability discovered",
+        "action": "Patch immediately, notify users if needed"
+      }
+    },
+    "automation_hooks": {
+      "pre_commit": ["lint", "type-check", "test"],
+      "pre_push": ["build", "security-scan"],
+      "post_merge": ["deploy-preview", "run-e2e"],
+      "post_deploy": ["smoke-test", "monitor", "alert-team"]
+    }
+  }
+}

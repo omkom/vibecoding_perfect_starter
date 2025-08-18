@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 const { execSync } = require('child_process');
+const { workflowLogger, gitLogger } = require('../src/vibe-logger');
 
 const COLORS = {
   GREEN: '\x1b[32m',
@@ -12,18 +13,25 @@ const COLORS = {
 };
 
 const log = (message, color = COLORS.RESET) => {
-  console.log(`${color}${message}${COLORS.RESET}`);
+  if (process.env.VIBE_CLEAN_MODE === 'true') {
+    workflowLogger.info(message.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, ''));
+  } else {
+    console.log(`${color}${message}${COLORS.RESET}`);
+  }
 };
 
 const exec = (command, description) => {
+  workflowLogger.debug(description);
   log(`\n${COLORS.BLUE}▶ ${description}${COLORS.RESET}`);
   try {
     const output = execSync(command, { encoding: 'utf8', stdio: 'pipe' });
     if (output.trim()) {
       console.log(output);
     }
+    workflowLogger.success(`Command completed: ${command}`);
     return true;
   } catch (error) {
+    workflowLogger.error(`Command failed: ${command}`, { error: error.message });
     log(`${COLORS.RED}✗ Error: ${error.message}${COLORS.RESET}`);
     return false;
   }
@@ -31,12 +39,16 @@ const exec = (command, description) => {
 
 const generateCommitMessage = () => {
   try {
+    gitLogger.debug('Generating AI commit message');
     const diff = execSync('git diff --cached --name-only', { encoding: 'utf8' });
     const files = diff.trim().split('\n').filter(Boolean);
     
     if (files.length === 0) {
+      gitLogger.warn('No staged files found');
       return 'chore: update project files';
     }
+    
+    gitLogger.info(`Analyzing ${files.length} staged files for commit message`);
 
     const hasTests = files.some(f => f.includes('test') || f.includes('spec'));
     const hasDocs = files.some(f => f.endsWith('.md'));

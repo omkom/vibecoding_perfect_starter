@@ -74,9 +74,23 @@ npm run deploy
 The repository includes intelligent defaults but can be customized via:
 
 - `package.json` - Project dependencies and scripts
-- `.env` - Environment variables
+- `.env` - Environment variables (copy from `.env.example`)
 - `CLAUDE.md` - AI assistant instructions
 - `vibe.config.js` - VibeCoding specific settings
+- `logging.config.js` - Logging configuration and clean mode settings
+
+### 📊 Logging System
+
+VibeCoding includes a comprehensive logging system with clean output modes:
+
+```bash
+# Environment variables for logging
+VIBE_LOG_LEVEL=info          # error, warn, info, debug, trace
+VIBE_FILE_LOGGING=false      # Enable file logging
+VIBE_CLEAN_MODE=true         # Clean output for starter pack distribution
+```
+
+**Clean Mode**: When `VIBE_CLEAN_MODE=true`, the system provides minimal, professional console output perfect for sharing and distribution. All detailed logging is available via file logging when needed.
 
 ## 💡 Usage Examples
 

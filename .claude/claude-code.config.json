@@ -1,0 +1,75 @@
+{
+  "project": {
+    "name": "VibeCoding Perfect Starter",
+    "type": "ai-boilerplate",
+    "version": "1.0.0",
+    "description": "Enterprise-grade AI development boilerplate with automated workflows"
+  },
+  "preferences": {
+    "language": "javascript",
+    "packageManager": "npm",
+    "testing": "jest",
+    "linting": "eslint",
+    "formatting": "prettier",
+    "aiOptimized": true
+  },
+  "codeGeneration": {
+    "alwaysIncludeTypes": true,
+    "useStrictMode": true,
+    "generateTests": true,
+    "includeErrorHandling": true,
+    "includeLoadingStates": true,
+    "aiEnhanced": true
+  },
+  "context": {
+    "files": [
+      ".claude/context/project-context.md",
+      ".claude/context/coding-standards.md",
+      ".claude/prompts/vibe-prompts.md",
+      "CLAUDE.md",
+      "README.md"
+    ],
+    "autoLoad": true,
+    "refreshInterval": 3600
+  },
+  "behavior": {
+    "autoFixLintErrors": true,
+    "suggestOptimizations": true,
+    "explainComplexCode": true,
+    "provideAlternatives": true,
+    "includePerformanceNotes": true,
+    "securityFirst": true,
+    "aiCollaboration": true
+  },
+  "responses": {
+    "style": "concise",
+    "includeExamples": true,
+    "showDiff": true,
+    "explainDecisions": true,
+    "enterpriseGrade": true
+  },
+  "automation": {
+    "preCommitChecks": [
+      "lint",
+      "test",
+      "build"
+    ],
+    "autoFormat": true,
+    "autoTest": true,
+    "aiWorkflow": true
+  },
+  "qualityGates": {
+    "coverage": 85,
+    "complexity": 10,
+    "performanceBudget": {
+      "buildTime": 30,
+      "testTime": 10
+    }
+  },
+  "aiIntegration": {
+    "metaAgent": true,
+    "promptEngineering": true,
+    "crewCoordination": true,
+    "workflowOrchestration": true
+  }
+}

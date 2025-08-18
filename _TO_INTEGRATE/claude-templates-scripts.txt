@@ -1,0 +1,1519 @@
+# 🚀 Claude Code Templates & Automation Scripts
+
+## 📁 Additional Directory Structure
+```
+.claude/
+├── templates/
+│   ├── components/
+│   │   ├── data-table.tsx
+│   │   ├── form-with-validation.tsx
+│   │   ├── modal-dialog.tsx
+│   │   └── infinite-scroll.tsx
+│   ├── api/
+│   │   ├── crud-route.ts
+│   │   ├── auth-middleware.ts
+│   │   ├── rate-limiter.ts
+│   │   └── webhook-handler.ts
+│   ├── hooks/
+│   │   ├── use-debounce.ts
+│   │   ├── use-local-storage.ts
+│   │   ├── use-intersection.ts
+│   │   └── use-websocket.ts
+│   └── pages/
+│       ├── landing-page.tsx
+│       ├── dashboard.tsx
+│       ├── settings.tsx
+│       └── admin-panel.tsx
+├── scripts/
+│   ├── init-project.sh
+│   ├── generate-component.js
+│   ├── add-feature.js
+│   ├── optimize-build.js
+│   └── deploy-check.js
+└── workflows/
+    ├── ci-cd.yml
+    ├── cron-jobs.yml
+    ├── security-scan.yml
+    └── performance-test.yml
+```
+
+---
+
+## 📄 `.claude/templates/components/data-table.tsx`
+
+```typescript
+'use client';
+
+import * as React from 'react';
+import {
+  ColumnDef,
+  ColumnFiltersState,
+  SortingState,
+  VisibilityState,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from '@tanstack/react-table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ChevronDown, Download, Filter, Plus, Search } from 'lucide-react';
+
+interface DataTableProps<TData, TValue> {
+  columns: ColumnDef<TData, TValue>[];
+  data: TData[];
+  searchKey?: string;
+  onAdd?: () => void;
+  onExport?: () => void;
+  loading?: boolean;
+}
+
+export function DataTable<TData, TValue>({
+  columns,
+  data,
+  searchKey,
+  onAdd,
+  onExport,
+  loading = false,
+}: DataTableProps<TData, TValue>) {
+  const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
+  const [rowSelection, setRowSelection] = React.useState({});
+  const [globalFilter, setGlobalFilter] = React.useState('');
+
+  const table = useReactTable({
+    data,
+    columns,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
+    onRowSelectionChange: setRowSelection,
+    onGlobalFilterChange: setGlobalFilter,
+    state: {
+      sorting,
+      columnFilters,
+      columnVisibility,
+      rowSelection,
+      globalFilter,
+    },
+  });
+
+  return (
+    <div className="w-full space-y-4">
+      {/* Toolbar */}
+      <div className="flex items-center justify-between">
+        <div className="flex flex-1 items-center space-x-2">
+          {/* Search */}
+          <div className="relative w-full max-w-sm">
+            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder={`Search ${searchKey || 'table'}...`}
+              value={globalFilter}
+              onChange={(event) => setGlobalFilter(event.target.value)}
+              className="pl-8"
+            />
+          </div>
+
+          {/* Filters */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm">
+                <Filter className="mr-2 h-4 w-4" />
+                Filters
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {/* Add filter options */}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Column visibility */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm">
+                Columns <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {table
+                .getAllColumns()
+                .filter((column) => column.getCanHide())
+                .map((column) => {
+                  return (
+                    <DropdownMenuCheckboxItem
+                      key={column.id}
+                      className="capitalize"
+                      checked={column.getIsVisible()}
+                      onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                    >
+                      {column.id}
+                    </DropdownMenuCheckboxItem>
+                  );
+                })}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center space-x-2">
+          {onExport && (
+            <Button variant="outline" size="sm" onClick={onExport}>
+              <Download className="mr-2 h-4 w-4" />
+              Export
+            </Button>
+          )}
+          {onAdd && (
+            <Button size="sm" onClick={onAdd}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add New
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => {
+                  return (
+                    <TableHead key={header.id}>
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(header.column.columnDef.header, header.getContext())}
+                    </TableHead>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="h-24 text-center">
+                  <div className="flex items-center justify-center">
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+                  </div>
+                </TableCell>
+              </TableRow>
+            ) : table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="h-24 text-center">
+                  No results.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between px-2">
+        <div className="flex-1 text-sm text-muted-foreground">
+          {table.getFilteredSelectedRowModel().rows.length} of{' '}
+          {table.getFilteredRowModel().rows.length} row(s) selected.
+        </div>
+        <div className="flex items-center space-x-6 lg:space-x-8">
+          <div className="flex items-center space-x-2">
+            <p className="text-sm font-medium">Rows per page</p>
+            <select
+              value={table.getState().pagination.pageSize}
+              onChange={(e) => table.setPageSize(Number(e.target.value))}
+              className="h-8 w-[70px] rounded-md border border-input bg-background px-3 py-1 text-sm"
+            >
+              {[10, 20, 30, 40, 50].map((pageSize) => (
+                <option key={pageSize} value={pageSize}>
+                  {pageSize}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+          </div>
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+## 📄 `.claude/templates/api/crud-route.ts`
+
+```typescript
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { auth } from '@/lib/auth';
+import { db } from '@/lib/db';
+import { rateLimit } from '@/lib/rate-limit';
+import { cache } from '@/lib/cache';
+import { logger } from '@/lib/logger';
+
+// Define your schemas
+const createSchema = z.object({
+  // Add your fields here
+  name: z.string().min(1).max(255),
+  description: z.string().optional(),
+});
+
+const updateSchema = createSchema.partial();
+
+const querySchema = z.object({
+  page: z.coerce.number().min(1).default(1),
+  limit: z.coerce.number().min(1).max(100).default(20),
+  search: z.string().optional(),
+  sort: z.enum(['asc', 'desc']).default('desc'),
+  sortBy: z.string().default('createdAt'),
+});
+
+// Helper functions
+async function checkAuth(request: NextRequest) {
+  const session = await auth();
+  if (!session) {
+    throw new Error('Unauthorized');
+  }
+  return session;
+}
+
+async function checkRateLimit(userId: string) {
+  const { success } = await rateLimit(userId, 10, 60000);
+  if (!success) {
+    throw new Error('Rate limit exceeded');
+  }
+}
+
+// GET - List items with pagination, search, and caching
+export async function GET(request: NextRequest) {
+  try {
+    // Parse query parameters
+    const { searchParams } = new URL(request.url);
+    const query = querySchema.parse(Object.fromEntries(searchParams));
+
+    // Generate cache key
+    const cacheKey = `items:${JSON.stringify(query)}`;
+    
+    // Check cache
+    const cached = await cache.get(cacheKey);
+    if (cached) {
+      return NextResponse.json(cached);
+    }
+
+    // Build where clause for search
+    const where = query.search
+      ? {
+          OR: [
+            { name: { contains: query.search, mode: 'insensitive' as const } },
+            { description: { contains: query.search, mode: 'insensitive' as const } },
+          ],
+        }
+      : {};
+
+    // Fetch data with pagination
+    const [items, total] = await Promise.all([
+      db.item.findMany({
+        where,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
+        orderBy: { [query.sortBy]: query.sort },
+        include: {
+          // Add relations if needed
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      }),
+      db.item.count({ where }),
+    ]);
+
+    const response = {
+      data: items,
+      pagination: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        pages: Math.ceil(total / query.limit),
+        hasMore: query.page < Math.ceil(total / query.limit),
+      },
+    };
+
+    // Cache the response
+    await cache.set(cacheKey, response, 60); // Cache for 60 seconds
+
+    return NextResponse.json(response);
+  } catch (error) {
+    logger.error('GET /api/items error:', error);
+    
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: 'Invalid query parameters', details: error.errors },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: 'Failed to fetch items' },
+      { status: 500 }
+    );
+  }
+}
+
+// POST - Create new item
+export async function POST(request: NextRequest) {
+  try {
+    // Check authentication
+    const session = await checkAuth(request);
+    
+    // Check rate limit
+    await checkRateLimit(session.user.id);
+
+    // Parse and validate request body
+    const body = await request.json();
+    const validated = createSchema.parse(body);
+
+    // Create item in database
+    const item = await db.item.create({
+      data: {
+        ...validated,
+        userId: session.user.id,
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+          },
+        },
+      },
+    });
+
+    // Invalidate cache
+    await cache.invalidate('items:*');
+
+    // Log the action
+    logger.info('Item created', {
+      itemId: item.id,
+      userId: session.user.id,
+    });
+
+    return NextResponse.json(item, { status: 201 });
+  } catch (error) {
+    logger.error('POST /api/items error:', error);
+
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: error.errors },
+        { status: 400 }
+      );
+    }
+
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (error.message === 'Rate limit exceeded') {
+      return NextResponse.json(
+        { error: 'Too many requests' },
+        { status: 429 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: 'Failed to create item' },
+      { status: 500 }
+    );
+  }
+}
+
+// PUT - Bulk update
+export async function PUT(request: NextRequest) {
+  try {
+    const session = await checkAuth(request);
+    
+    // Check if user is admin
+    if (session.user.role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    const { ids, data } = await request.json();
+    
+    const result = await db.item.updateMany({
+      where: { id: { in: ids } },
+      data: updateSchema.parse(data),
+    });
+
+    await cache.invalidate('items:*');
+
+    return NextResponse.json({ updated: result.count });
+  } catch (error) {
+    logger.error('PUT /api/items error:', error);
+    return NextResponse.json(
+      { error: 'Failed to update items' },
+      { status: 500 }
+    );
+  }
+}
+
+// DELETE - Bulk delete
+export async function DELETE(request: NextRequest) {
+  try {
+    const session = await checkAuth(request);
+    
+    // Check if user is admin
+    if (session.user.role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const ids = searchParams.get('ids')?.split(',') || [];
+
+    if (ids.length === 0) {
+      return NextResponse.json(
+        { error: 'No IDs provided' },
+        { status: 400 }
+      );
+    }
+
+    const result = await db.item.deleteMany({
+      where: { id: { in: ids } },
+    });
+
+    await cache.invalidate('items:*');
+
+    logger.info('Items deleted', {
+      count: result.count,
+      userId: session.user.id,
+    });
+
+    return NextResponse.json({ deleted: result.count });
+  } catch (error) {
+    logger.error('DELETE /api/items error:', error);
+    return NextResponse.json(
+      { error: 'Failed to delete items' },
+      { status: 500 }
+    );
+  }
+}
+```
+
+---
+
+## 📄 `.claude/scripts/init-project.sh`
+
+```bash
+#!/bin/bash
+
+# 🚀 VibeCoding Project Initializer
+# Sets up a complete Next.js project with all the bells and whistles
+
+set -e
+
+echo "🎯 VibeCoding Project Initializer"
+echo "================================="
+
+# Get project name
+read -p "📝 Project name: " PROJECT_NAME
+read -p "📧 Your email: " USER_EMAIL
+
+# Create project
+echo "🏗️ Creating Next.js project..."
+npx create-next-app@latest $PROJECT_NAME \
+  --typescript \
+  --tailwind \
+  --app \
+  --src-dir \
+  --import-alias "@/*" \
+  --no-git
+
+cd $PROJECT_NAME
+
+# Initialize git
+echo "📦 Initializing Git..."
+git init
+git add .
+git commit -m "Initial commit"
+
+# Install essential dependencies
+echo "📦 Installing essential packages..."
+npm install \
+  @clerk/nextjs \
+  @tanstack/react-query \
+  @tanstack/react-table \
+  zustand \
+  zod \
+  react-hook-form \
+  @hookform/resolvers \
+  lucide-react \
+  class-variance-authority \
+  clsx \
+  tailwind-merge \
+  @radix-ui/react-alert-dialog \
+  @radix-ui/react-dialog \
+  @radix-ui/react-dropdown-menu \
+  @radix-ui/react-label \
+  @radix-ui/react-select \
+  @radix-ui/react-slot \
+  @radix-ui/react-toast \
+  date-fns \
+  react-hot-toast
+
+# Dev dependencies
+echo "📦 Installing dev dependencies..."
+npm install -D \
+  @types/node \
+  prettier \
+  eslint-config-prettier \
+  @typescript-eslint/parser \
+  @typescript-eslint/eslint-plugin \
+  vitest \
+  @testing-library/react \
+  @testing-library/jest-dom \
+  @testing-library/user-event \
+  @playwright/test \
+  @vitest/ui \
+  drizzle-kit \
+  @types/pg
+
+# Install database ORM
+echo "💾 Setting up database..."
+npm install drizzle-orm postgres
+npx drizzle-kit init
+
+# Setup shadcn/ui
+echo "🎨 Setting up shadcn/ui..."
+npx shadcn-ui@latest init -y
+
+# Add common components
+echo "🧩 Adding UI components..."
+npx shadcn-ui@latest add button card dialog form input label select toast alert-dialog dropdown-menu
+
+# Create folder structure
+echo "📁 Creating folder structure..."
+mkdir -p src/components/features
+mkdir -p src/components/layouts
+mkdir -p src/lib/api
+mkdir -p src/lib/db
+mkdir -p src/lib/utils
+mkdir -p src/hooks
+mkdir -p src/types
+mkdir -p src/app/api
+mkdir -p src/app/'(auth)'
+mkdir -p src/app/'(marketing)'
+mkdir -p src/app/'(dashboard)'
+
+# Create environment files
+echo "🔐 Creating environment files..."
+cat > .env.local << EOL
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_NAME=$PROJECT_NAME
+
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/$PROJECT_NAME
+
+# Auth (Clerk)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
+# Optional Services
+RESEND_API_KEY=
+STRIPE_SECRET_KEY=
+SENTRY_DSN=
+EOL
+
+cat > .env.example << EOL
+# Copy this to .env.local and fill in your values
+$(cat .env.local)
+EOL
+
+# Create prettier config
+echo "✨ Setting up Prettier..."
+cat > .prettierrc << EOL
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "tabWidth": 2,
+  "printWidth": 100
+}
+EOL
+
+# Create VS Code settings
+echo "📝 Creating VS Code settings..."
+mkdir -p .vscode
+cat > .vscode/settings.json << EOL
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
+EOL
+
+# Create lib files
+echo "🛠️ Creating utility files..."
+
+# Database client
+cat > src/lib/db/index.ts << 'EOL'
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
+
+const connectionString = process.env.DATABASE_URL!;
+const client = postgres(connectionString);
+export const db = drizzle(client);
+EOL
+
+# Utils
+cat > src/lib/utils.ts << 'EOL'
+import { type ClassValue, clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function formatDate(date: Date | string) {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date(date));
+}
+
+export function formatCurrency(amount: number) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(amount);
+}
+EOL
+
+# Create a sample API route
+cat > src/app/api/health/route.ts << 'EOL'
+import { NextResponse } from 'next/server';
+
+export async function GET() {
+  return NextResponse.json({
+    status: 'healthy',
+    timestamp: new Date().toISOString(),
+    version: process.env.npm_package_version || '1.0.0',
+  });
+}
+EOL
+
+# Create layout with providers
+cat > src/app/layout.tsx << 'EOL'
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { Toaster } from 'react-hot-toast';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: process.env.NEXT_PUBLIC_APP_NAME || 'App',
+  description: 'Built with VibeCoding',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        {children}
+        <Toaster position="bottom-right" />
+      </body>
+    </html>
+  );
+}
+EOL
+
+# Create landing page
+cat > src/app/page.tsx << 'EOL'
+import { Button } from '@/components/ui/button';
+
+export default function Home() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center p-24">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">
+          Welcome to {process.env.NEXT_PUBLIC_APP_NAME}
+        </h1>
+        <p className="text-xl text-muted-foreground mb-8">
+          Built with VibeCoding 🚀
+        </p>
+        <div className="flex gap-4 justify-center">
+          <Button size="lg">Get Started</Button>
+          <Button size="lg" variant="outline">
+            Learn More
+          </Button>
+        </div>
+      </div>
+    </main>
+  );
+}
+EOL
+
+# Create GitHub Actions workflow
+echo "🔄 Setting up GitHub Actions..."
+mkdir -p .github/workflows
+cat > .github/workflows/ci.yml << 'EOL'
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run type check
+        run: npm run type-check || npx tsc --noEmit
+      
+      - name: Run linter
+        run: npm run lint
+      
+      - name: Run tests
+        run: npm run test || echo "No tests yet"
+      
+      - name: Build application
+        run: npm run build
+EOL
+
+# Update package.json scripts
+echo "📝 Updating package.json scripts..."
+npm pkg set scripts.dev="next dev"
+npm pkg set scripts.build="next build"
+npm pkg set scripts.start="next start"
+npm pkg set scripts.lint="next lint"
+npm pkg set scripts.type-check="tsc --noEmit"
+npm pkg set scripts.format="prettier --write ."
+npm pkg set scripts.test="vitest"
+npm pkg set scripts.test:ui="vitest --ui"
+npm pkg set scripts.test:e2e="playwright test"
+npm pkg set scripts.db:push="drizzle-kit push:pg"
+npm pkg set scripts.db:studio="drizzle-kit studio"
+
+# Copy Claude context files
+echo "🤖 Setting up Claude Code context..."
+mkdir -p .claude/context
+mkdir -p .claude/prompts
+mkdir -p .claude/templates
+
+# Create Claude config
+cat > .claude/claude-code.config.json << 'EOL'
+{
+  "project": {
+    "name": "PROJECT_NAME",
+    "type": "nextjs-fullstack",
+    "version": "1.0.0"
+  },
+  "preferences": {
+    "framework": "next@14",
+    "language": "typescript",
+    "styling": "tailwind",
+    "components": "shadcn-ui"
+  }
+}
+EOL
+
+# Replace PROJECT_NAME in config
+sed -i '' "s/PROJECT_NAME/$PROJECT_NAME/g" .claude/claude-code.config.json 2>/dev/null || \
+sed -i "s/PROJECT_NAME/$PROJECT_NAME/g" .claude/claude-code.config.json
+
+# Final git commit
+echo "💾 Committing setup..."
+git add .
+git commit -m "Complete VibeCoding setup"
+
+# Success message
+echo ""
+echo "✅ Project setup complete!"
+echo ""
+echo "📋 Next steps:"
+echo "1. cd $PROJECT_NAME"
+echo "2. Update .env.local with your API keys"
+echo "3. npm run dev"
+echo ""
+echo "🚀 Happy coding!"
+```
+
+---
+
+## 📄 `.claude/scripts/generate-component.js`
+
+```javascript
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+// Parse arguments
+const args = process.argv.slice(2);
+const componentName = args[0];
+const componentType = args[1] || 'feature';
+
+if (!componentName) {
+  console.error('❌ Please provide a component name');
+  console.log('Usage: node generate-component.js <ComponentName> [type]');
+  console.log('Types: feature, ui, layout');
+  process.exit(1);
+}
+
+// Convert to different case formats
+const kebabCase = componentName
+  .replace(/([a-z])([A-Z])/g, '$1-$2')
+  .toLowerCase();
+const camelCase = componentName.charAt(0).toLowerCase() + componentName.slice(1);
+
+// Determine component directory
+const componentDir = {
+  feature: 'src/components/features',
+  ui: 'src/components/ui',
+  layout: 'src/components/layouts',
+}[componentType];
+
+const componentPath = path.join(componentDir, kebabCase);
+
+// Create component directory
+fs.mkdirSync(componentPath, { recursive: true });
+
+// Component template
+const componentTemplate = `'use client';
+
+import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
+
+export interface ${componentName}Props {
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export function ${componentName}({
+  className,
+  children,
+  ...props
+}: ${componentName}Props) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    // Component logic here
+  }, []);
+
+  return (
+    <div 
+      className={cn(
+        'relative',
+        className
+      )}
+      {...props}
+    >
+      {isLoading ? (
+        <div className="flex items-center justify-center p-4">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
+
+export default ${componentName};
+`;
+
+// Test template
+const testTemplate = `import { render, screen } from '@testing-library/react';
+import { ${componentName} } from './${kebabCase}';
+
+describe('${componentName}', () => {
+  it('renders without crashing', () => {
+    render(<${componentName} />);
+  });
+
+  it('applies custom className', () => {
+    const { container } = render(
+      <${componentName} className="custom-class" />
+    );
+    expect(container.firstChild).toHaveClass('custom-class');
+  });
+
+  it('renders children', () => {
+    render(
+      <${componentName}>
+        <span>Test Content</span>
+      </${componentName}>
+    );
+    expect(screen.getByText('Test Content')).toBeInTheDocument();
+  });
+});
+`;
+
+// Story template
+const storyTemplate = `import type { Meta, StoryObj } from '@storybook/react';
+import { ${componentName} } from './${kebabCase}';
+
+const meta = {
+  title: '${componentType}/${componentName}',
+  component: ${componentName},
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+} satisfies Meta<typeof ${componentName}>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {},
+};
+
+export const WithChildren: Story = {
+  args: {
+    children: <div>Component Content</div>,
+  },
+};
+`;
+
+// Index file
+const indexTemplate = `export { ${componentName} } from './${kebabCase}';
+export type { ${componentName}Props } from './${kebabCase}';
+`;
+
+// Write files
+fs.writeFileSync(
+  path.join(componentPath, `${kebabCase}.tsx`),
+  componentTemplate
+);
+fs.writeFileSync(
+  path.join(componentPath, `${kebabCase}.test.tsx`),
+  testTemplate
+);
+fs.writeFileSync(
+  path.join(componentPath, `${kebabCase}.stories.tsx`),
+  storyTemplate
+);
+fs.writeFileSync(
+  path.join(componentPath, 'index.ts'),
+  indexTemplate
+);
+
+// Create hook if it's a feature component
+if (componentType === 'feature') {
+  const hookTemplate = `import { useState, useEffect } from 'react';
+import { useQuery, useMutation } from '@tanstack/react-query';
+
+export function use${componentName}() {
+  const [state, setState] = useState(null);
+
+  const { data, error, isLoading } = useQuery({
+    queryKey: ['${camelCase}'],
+    queryFn: async () => {
+      // Fetch data
+      const response = await fetch('/api/${kebabCase}');
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: any) => {
+      const response = await fetch('/api/${kebabCase}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error('Failed to save');
+      return response.json();
+    },
+  });
+
+  return {
+    data,
+    error,
+    isLoading,
+    save: mutation.mutate,
+    isSaving: mutation.isPending,
+  };
+}
+`;
+
+  fs.writeFileSync(
+    path.join('src/hooks', `use-${kebabCase}.ts`),
+    hookTemplate
+  );
+}
+
+console.log(`✅ Component ${componentName} created successfully!`);
+console.log(`📁 Location: ${componentPath}`);
+console.log(`
+Files created:
+- ${kebabCase}.tsx (component)
+- ${kebabCase}.test.tsx (tests)
+- ${kebabCase}.stories.tsx (storybook)
+- index.ts (exports)
+${componentType === 'feature' ? `- src/hooks/use-${kebabCase}.ts (hook)` : ''}
+`);
+```
+
+---
+
+## 📄 `.claude/prompts/accelerators/instant-api.md`
+
+```markdown
+# Instant API Generator
+
+You are an API generation specialist. Create complete, production-ready APIs instantly.
+
+## Input Required
+- Resource: [RESOURCE_NAME]
+- Fields: [FIELD_LIST]
+- Authentication: [PUBLIC|PROTECTED|ADMIN]
+- Features: [CRUD|SEARCH|FILTER|SORT|PAGINATION|WEBSOCKET]
+
+## Generate Complete API Package
+
+### 1. Database Schema (Prisma)
+```prisma
+model [Resource] {
+  id          String   @id @default(cuid())
+  // Generated fields
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([field1, field2])
+}
+```
+
+### 2. Validation Schemas (Zod)
+```typescript
+import { z } from 'zod';
+
+export const createSchema = z.object({
+  // Generated based on fields
+});
+
+export const updateSchema = createSchema.partial();
+export const filterSchema = z.object({
+  // Filters
+});
+```
+
+### 3. API Routes
+- GET /api/[resource] - List with pagination
+- GET /api/[resource]/[id] - Get single
+- POST /api/[resource] - Create
+- PATCH /api/[resource]/[id] - Update
+- DELETE /api/[resource]/[id] - Delete
+- POST /api/[resource]/bulk - Bulk operations
+- GET /api/[resource]/export - Export to CSV
+- POST /api/[resource]/import - Import from CSV
+
+### 4. Client SDK
+```typescript
+class ResourceAPI {
+  async list(params?: ListParams)
+  async get(id: string)
+  async create(data: CreateInput)
+  async update(id: string, data: UpdateInput)
+  async delete(id: string)
+  async bulk(operation: 'create' | 'update' | 'delete', data: any[])
+  async export(format: 'csv' | 'json')
+  async import(file: File)
+}
+```
+
+### 5. React Hooks
+```typescript
+export function useResources(params)
+export function useResource(id)
+export function useCreateResource()
+export function useUpdateResource()
+export function useDeleteResource()
+```
+
+### 6. Admin UI
+- Data table with sorting, filtering, search
+- Create/Edit forms with validation
+- Bulk operations UI
+- Import/Export UI
+- Real-time updates (if WebSocket enabled)
+
+### 7. Tests
+- Unit tests for business logic
+- Integration tests for API routes
+- E2E tests for critical flows
+
+### 8. Documentation
+- OpenAPI/Swagger spec
+- Postman collection
+- README with examples
+```
+
+---
+
+## 📄 `.claude/workflows/advanced-ci-cd.yml`
+
+```yaml
+name: Advanced CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * *' # Daily security scan
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8'
+
+jobs:
+  # Job 1: Code Quality
+  quality:
+    name: Code Quality Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Type checking
+        run: pnpm type-check
+      
+      - name: Linting
+        run: pnpm lint
+      
+      - name: Format check
+        run: pnpm format:check
+      
+      - name: Complexity analysis
+        run: npx code-complexity . --max 10
+
+  # Job 2: Testing
+  test:
+    name: Test Suite
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup test environment
+        uses: ./.github/actions/setup
+      
+      - name: Run unit tests
+        run: pnpm test:unit --coverage
+      
+      - name: Run integration tests
+        run: pnpm test:integration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test
+      
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage/lcov.info
+          flags: unittests
+
+  # Job 3: E2E Testing
+  e2e:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup test environment
+        uses: ./.github/actions/setup
+      
+      - name: Install Playwright
+        run: pnpm exec playwright install --with-deps
+      
+      - name: Run E2E tests
+        run: pnpm test:e2e
+      
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+  # Job 4: Security Scan
+  security:
+    name: Security Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+      
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
+      
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate
+      
+      - name: Check for secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.repository.default_branch }}
+
+  # Job 5: Performance Test
+  performance:
+    name: Performance Testing
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup test environment
+        uses: ./.github/actions/setup
+      
+      - name: Build application
+        run: pnpm build
+      
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v10
+        with:
+          urls: |
+            http://localhost:3000
+            http://localhost:3000/dashboard
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+      
+      - name: Run load tests
+        run: |
+          pnpm start &
+          sleep 10
+          npx k6 run tests/load.js
+
+  # Job 6: Build & Deploy Preview
+  preview:
+    name: Deploy Preview
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    needs: [quality, test]
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy to Vercel Preview
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          alias-domains: pr-${{ github.event.pull_request.number }}.example.com
+      
+      - name: Comment PR with preview URL
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `🚀 Preview deployed to: https://pr-${{ github.event.pull_request.number }}.example.com`
+            })
+
+  # Job 7: Production Deploy
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [quality, test, e2e, security]
+    environment:
+      name: production
+      url: https://app.example.com
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy to Vercel Production
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+      
+      - name: Run database migrations
+        run: |
+          pnpm db:migrate:deploy
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+      
+      - name: Warm cache
+        run: |
+          curl -X POST https://app.example.com/api/cache/warm \
+            -H "Authorization: Bearer ${{ secrets.API_KEY }}"
+      
+      - name: Smoke tests
+        run: |
+          pnpm test:smoke
+        env:
+          APP_URL: https://app.example.com
+      
+      - name: Notify deployment
+        uses: slackapi/slack-github-action@v1
+        with:
+          payload: |
+            {
+              "text": "🎉 Deployed to production",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Deployment Successful*\n• Commit: `${{ github.sha }}`\n• Author: ${{ github.actor }}\n• Message: ${{ github.event.head_commit.message }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
+
+  # Job 8: Post-Deploy Monitoring
+  monitor:
+    name: Post-Deploy Monitoring
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [deploy]
+    
+    steps:
+      - name: Check health endpoint
+        run: |
+          for i in {1..5}; do
+            response=$(curl -s -o /dev/null -w "%{http_code}" https://app.example.com/api/health)
+            if [ $response -eq 200 ]; then
+              echo "✅ Health check passed"
+              exit 0
+            fi
+            echo "⏳ Attempt $i failed, retrying..."
+            sleep 10
+          done
+          echo "❌ Health check failed"
+          exit 1
+      
+      - name: Run synthetic monitoring
+        run: |
+          npx checkly test run --record
+      
+      - name: Check error rates
+        run: |
+          # Query monitoring service for error rates
+          echo "Checking error rates in Sentry..."
+```

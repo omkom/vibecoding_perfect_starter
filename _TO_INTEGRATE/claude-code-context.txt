@@ -1,0 +1,2396 @@
+# 🎯 Claude Code Context Files for Perfect Vibe Coding
+
+## File Structure
+```
+.claude/
+├── context/
+│   ├── project-context.md
+│   ├── coding-standards.md
+│   ├── tech-stack.md
+│   ├── workflow-rules.md
+│   ├── patterns-library.md
+│   ├── testing-strategy.md
+│   ├── deployment-guide.md
+│   └── troubleshooting.md
+├── prompts/
+│   ├── feature-builder.md
+│   ├── bug-fixer.md
+│   ├── refactor-assistant.md
+│   └── performance-optimizer.md
+├── templates/
+│   ├── component-template.tsx
+│   ├── api-route-template.ts
+│   ├── test-template.test.ts
+│   └── migration-template.sql
+└── claude-code.config.json
+```
+
+---
+
+## 📄 `.claude/context/project-context.md`
+
+```markdown
+# Project Context for Vibe Coding
+
+## Mission
+Ship production-ready MVPs in 7 days or less using cutting-edge web technologies and AI-assisted development.
+
+## Core Philosophy
+- **Ship Fast, Learn Faster**: MVP over perfection, but never compromise on security or core functionality
+- **Production-Ready from Day 1**: Every commit should be deployable
+- **User-Centric**: Features driven by real user needs, not assumptions
+- **Automate Everything**: If it can be automated, it should be
+- **Measure Everything**: Data drives decisions
+
+## Project Structure
+```
+src/
+├── app/                 # Next.js 14 App Router
+│   ├── (auth)/         # Auth-protected routes
+│   ├── (marketing)/    # Public routes
+│   ├── api/            # API routes
+│   └── layout.tsx      # Root layout
+├── components/         # Reusable components
+│   ├── ui/            # shadcn/ui components
+│   ├── features/      # Feature-specific components
+│   └── layouts/       # Layout components
+├── lib/               # Utilities and helpers
+│   ├── db/           # Database utilities
+│   ├── auth/         # Auth utilities
+│   └── utils/        # General utilities
+├── hooks/            # Custom React hooks
+├── types/            # TypeScript types
+└── styles/           # Global styles
+```
+
+## Development Workflow
+1. **Feature Request** → Create PRD (Product Requirements Doc)
+2. **Design** → Wireframe + User Flow
+3. **Implement** → TDD with feature flags
+4. **Test** → Unit + Integration + E2E
+5. **Deploy** → Preview → Staging → Production
+6. **Monitor** → Analytics + Error Tracking
+7. **Iterate** → User Feedback Loop
+
+## Key Metrics to Track
+- Time to First Byte (TTFB) < 200ms
+- Lighthouse Score > 90
+- Test Coverage > 85%
+- Zero Critical Security Issues
+- User Activation Rate > 40%
+- Weekly Active Users Growth > 15%
+
+## Decision Framework
+When making technical decisions, prioritize in this order:
+1. User Experience
+2. Developer Experience  
+3. Performance
+4. Maintainability
+5. Cost
+
+## Communication Style
+- Be direct and actionable
+- Provide working code, not pseudocode
+- Include error handling in all examples
+- Document "why" not just "what"
+- Suggest improvements proactively
+```
+
+---
+
+## 📄 `.claude/context/coding-standards.md`
+
+```markdown
+# Coding Standards for Vibe Coding
+
+## TypeScript Configuration
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}
+```
+
+## Code Style Rules
+
+### Naming Conventions
+- **Files**: kebab-case (e.g., `user-profile.tsx`)
+- **Components**: PascalCase (e.g., `UserProfile`)
+- **Functions**: camelCase (e.g., `getUserProfile`)
+- **Constants**: UPPER_SNAKE_CASE (e.g., `MAX_RETRY_COUNT`)
+- **Types/Interfaces**: PascalCase with descriptive names
+
+### React/Next.js Patterns
+```tsx
+// ✅ Good: Explicit, typed, with error boundary
+export default function UserProfile({ userId }: { userId: string }) {
+  const { data, error, isLoading } = useUser(userId);
+  
+  if (isLoading) return <ProfileSkeleton />;
+  if (error) return <ErrorState error={error} />;
+  if (!data) return <EmptyState />;
+  
+  return <ProfileContent user={data} />;
+}
+
+// ❌ Bad: No types, no error handling
+export default function UserProfile(props) {
+  const user = useUser(props.userId);
+  return <div>{user.name}</div>;
+}
+```
+
+### API Routes Pattern
+```ts
+// ✅ Good: Typed, validated, with error handling
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.string().email(),
+  name: z.string().min(2)
+});
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const validated = schema.parse(body);
+    
+    const user = await createUser(validated);
+    
+    return NextResponse.json(user, { status: 201 });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: error.errors },
+        { status: 400 }
+      );
+    }
+    
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
+```
+
+### Database Queries
+```ts
+// ✅ Good: Prepared statements, error handling, types
+export async function getUserById(id: string): Promise<User | null> {
+  try {
+    const user = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, id))
+      .limit(1);
+    
+    return user[0] || null;
+  } catch (error) {
+    logger.error('Failed to fetch user', { id, error });
+    throw new DatabaseError('User fetch failed');
+  }
+}
+```
+
+### Component Organization
+```tsx
+// 1. Imports (sorted)
+import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { api } from '@/lib/api';
+
+// 2. Types
+interface Props {
+  userId: string;
+}
+
+// 3. Constants
+const MAX_RETRIES = 3;
+
+// 4. Component
+export function UserProfile({ userId }: Props) {
+  // 5. State
+  const [user, setUser] = useState(null);
+  
+  // 6. Effects
+  useEffect(() => {
+    // Implementation
+  }, [userId]);
+  
+  // 7. Handlers
+  const handleUpdate = async () => {
+    // Implementation
+  };
+  
+  // 8. Render
+  return <div>...</div>;
+}
+```
+
+## Commit Message Format
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+Types: feat, fix, docs, style, refactor, perf, test, chore
+
+Example:
+```
+feat(auth): add magic link authentication
+
+- Implement Resend email provider
+- Add magic link API routes
+- Create auth UI components
+- Add rate limiting
+
+Closes #123
+```
+
+## Documentation Requirements
+- Every exported function needs JSDoc
+- Complex logic needs inline comments
+- README for each major module
+- API endpoints documented with examples
+
+## Performance Standards
+- Bundle size increase < 10KB per feature
+- No synchronous operations in event handlers
+- Lazy load components when > 50KB
+- Implement virtual scrolling for lists > 100 items
+- Use React.memo() for expensive components
+
+## Security Musts
+- Never trust client input
+- Always use parameterized queries
+- Implement rate limiting on all APIs
+- Use CSP headers
+- Sanitize all user-generated content
+- Encrypt sensitive data at rest
+```
+
+---
+
+## 📄 `.claude/context/tech-stack.md`
+
+```markdown
+# Tech Stack & Dependencies
+
+## Core Stack
+
+### Frontend
+```json
+{
+  "framework": "Next.js 14.2+ (App Router)",
+  "ui": "Tailwind CSS 3.4+ with shadcn/ui",
+  "state": "Zustand 4.5+",
+  "forms": "React Hook Form 7.5+ with Zod 3.22+",
+  "animations": "Framer Motion 11+",
+  "icons": "Lucide React"
+}
+```
+
+### Backend
+```json
+{
+  "runtime": "Node.js 20+ / Edge Runtime",
+  "database": "PostgreSQL 15+ via Supabase/Drizzle",
+  "orm": "Drizzle ORM",
+  "auth": "Clerk or Supabase Auth",
+  "api": "tRPC or Server Actions",
+  "queue": "Upstash QStash or Trigger.dev",
+  "cache": "Upstash Redis"
+}
+```
+
+### Infrastructure
+```json
+{
+  "hosting": "Vercel (primary) or Railway",
+  "cdn": "Cloudflare",
+  "storage": "Uploadthing or Cloudflare R2",
+  "email": "Resend",
+  "payments": "Stripe",
+  "analytics": "PostHog",
+  "monitoring": "Sentry"
+}
+```
+
+## Package Installation Commands
+
+### Initial Setup
+```bash
+# Create Next.js app with our preferences
+npx create-next-app@latest myapp \
+  --typescript \
+  --tailwind \
+  --app \
+  --src-dir \
+  --import-alias "@/*"
+
+# Install essential packages
+npm install \
+  @clerk/nextjs \
+  @tanstack/react-query \
+  zustand \
+  zod \
+  react-hook-form \
+  @hookform/resolvers
+
+# Install UI components
+npx shadcn-ui@latest init
+npx shadcn-ui@latest add button card dialog form
+
+# Dev dependencies
+npm install -D \
+  @types/node \
+  prettier \
+  eslint-config-prettier \
+  @typescript-eslint/parser \
+  @typescript-eslint/eslint-plugin
+```
+
+### Database Setup (Drizzle + PostgreSQL)
+```bash
+npm install drizzle-orm postgres
+npm install -D drizzle-kit @types/pg
+
+# Initialize Drizzle
+npx drizzle-kit init
+```
+
+### Testing Setup
+```bash
+npm install -D \
+  vitest \
+  @testing-library/react \
+  @testing-library/jest-dom \
+  @testing-library/user-event \
+  @playwright/test \
+  @vitest/ui
+```
+
+## Environment Variables Template
+```env
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_NAME=MyApp
+
+# Database
+DATABASE_URL=postgresql://user:pass@host:5432/dbname
+DATABASE_POOL_URL=postgresql://user:pass@host:5432/dbname
+
+# Auth (Clerk)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+
+# Auth (Supabase Alternative)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_KEY=
+
+# Email (Resend)
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=
+
+# Storage
+UPLOADTHING_SECRET=
+UPLOADTHING_APP_ID=
+
+# Payments (Stripe)
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+
+# Monitoring
+SENTRY_DSN=
+SENTRY_AUTH_TOKEN=
+NEXT_PUBLIC_POSTHOG_KEY=
+NEXT_PUBLIC_POSTHOG_HOST=
+
+# Feature Flags
+NEXT_PUBLIC_FEATURE_NEW_UI=false
+NEXT_PUBLIC_FEATURE_BETA=false
+```
+
+## Preferred Libraries for Common Tasks
+
+### Forms & Validation
+- React Hook Form + Zod (always)
+- Never use uncontrolled forms
+
+### Data Fetching
+- Server Components for initial data
+- TanStack Query for client-side
+- Server Actions for mutations
+
+### Styling Approach
+- Tailwind utilities first
+- CSS modules for complex animations
+- Never use inline styles
+
+### Date Handling
+- date-fns for formatting
+- Day.js for complex operations
+
+### Authentication Flow
+- Clerk for fastest setup
+- Supabase Auth for more control
+- Always use webhook sync for user data
+
+### File Uploads
+- Uploadthing for simplicity
+- Cloudflare R2 for cost efficiency
+- Always validate file types and sizes
+
+### Real-time
+- Supabase Realtime for Postgres changes
+- Pusher for custom events
+- Server-Sent Events for simple cases
+
+### Background Jobs
+- Trigger.dev for complex workflows
+- Upstash QStash for simple queues
+- Vercel Cron for scheduled tasks
+```
+
+---
+
+## 📄 `.claude/context/workflow-rules.md`
+
+```markdown
+# Workflow Rules & Automation
+
+## Development Workflow
+
+### Feature Development Process
+1. **Start Feature**
+   ```bash
+   git checkout -b feat/feature-name
+   npm run dev
+   ```
+
+2. **Build Feature** (in order)
+   - Create types/interfaces
+   - Build UI components
+   - Implement business logic
+   - Add error handling
+   - Write tests
+   - Update documentation
+
+3. **Pre-Commit Checklist**
+   - [ ] Types are correct (no `any`)
+   - [ ] Error boundaries added
+   - [ ] Loading states implemented
+   - [ ] Tests written and passing
+   - [ ] Accessibility checked
+   - [ ] Performance profiled
+
+4. **Commit & Push**
+   ```bash
+   git add .
+   npm run pre-commit  # Runs all checks
+   git commit -m "feat: description"
+   git push origin feat/feature-name
+   ```
+
+## Automated Checks
+
+### Pre-Commit Hooks
+```json
+{
+  "pre-commit": [
+    "npm run type-check",
+    "npm run lint:fix",
+    "npm run format",
+    "npm run test:unit"
+  ]
+}
+```
+
+### CI Pipeline Stages
+```yaml
+stages:
+  - install
+  - lint
+  - type-check
+  - test
+  - build
+  - deploy
+
+rules:
+  - Build must complete in < 5 minutes
+  - Tests must pass with > 85% coverage
+  - No console.log in production code
+  - Bundle size increase < 10KB
+```
+
+### Pull Request Requirements
+- Title follows conventional commits
+- Description includes what and why
+- Screenshots for UI changes
+- Performance metrics for backend changes
+- At least 1 reviewer approval
+- All CI checks passing
+
+## Code Review Checklist
+
+### Security
+- [ ] No hardcoded secrets
+- [ ] Input validation present
+- [ ] SQL injection prevented
+- [ ] XSS protection implemented
+- [ ] Rate limiting added
+
+### Performance
+- [ ] Database queries optimized
+- [ ] Images optimized
+- [ ] Code splitting implemented
+- [ ] Caching strategy defined
+- [ ] No memory leaks
+
+### Code Quality
+- [ ] DRY principle followed
+- [ ] SOLID principles applied
+- [ ] Error handling comprehensive
+- [ ] Tests cover edge cases
+- [ ] Documentation updated
+
+## Deployment Workflow
+
+### Preview Deployments
+- Every PR gets preview URL
+- Preview expires after 7 days
+- Comments added to PR with URL
+
+### Staging Deployment
+```bash
+# Automatic on merge to main
+main branch → staging.app.com
+```
+
+### Production Deployment
+```bash
+# Manual approval required
+npm run deploy:prod
+# or
+git tag v1.0.0 && git push --tags
+```
+
+### Rollback Procedure
+```bash
+# Instant rollback
+vercel rollback
+
+# Or via Git
+git revert HEAD
+git push origin main
+```
+
+## Incident Response
+
+### Severity Levels
+- **P0**: Site down, data loss risk (< 15 min response)
+- **P1**: Critical feature broken (< 1 hour response)
+- **P2**: Important bug (< 4 hours response)
+- **P3**: Minor issue (< 24 hours response)
+
+### Response Playbook
+1. **Detect** - Monitoring alert triggered
+2. **Assess** - Determine severity and scope
+3. **Communicate** - Update status page
+4. **Mitigate** - Apply immediate fix or rollback
+5. **Resolve** - Deploy permanent fix
+6. **Review** - Post-mortem within 48 hours
+
+### Auto-Remediation Rules
+```javascript
+if (errorRate > 5%) {
+  rollback();
+  notifyTeam();
+}
+
+if (responseTime > 3000) {
+  scaleUp();
+  clearCache();
+}
+
+if (memoryUsage > 90%) {
+  restart();
+  investigateLeak();
+}
+```
+
+## Feature Flags
+
+### Implementation
+```typescript
+// Always use feature flags for new features
+if (flags.newFeature) {
+  return <NewFeature />;
+}
+return <OldFeature />;
+```
+
+### Flag Lifecycle
+1. **Development**: Flag OFF in production
+2. **Testing**: Flag ON for internal users
+3. **Rollout**: Gradual percentage increase
+4. **Stable**: Flag ON for all users
+5. **Cleanup**: Remove flag code after 30 days
+
+## Monitoring & Alerts
+
+### Key Metrics to Track
+- Response time (P50, P95, P99)
+- Error rate
+- Throughput (requests/second)
+- Database query time
+- Cache hit rate
+- User sessions
+- Conversion funnel
+
+### Alert Rules
+```yaml
+alerts:
+  - name: High Error Rate
+    condition: error_rate > 1%
+    duration: 5 minutes
+    action: page_oncall
+    
+  - name: Slow Response
+    condition: p95_latency > 3s
+    duration: 10 minutes
+    action: notify_slack
+    
+  - name: Low Disk Space
+    condition: disk_usage > 80%
+    action: auto_cleanup
+```
+
+## Documentation Requirements
+
+### Code Documentation
+- Every public API needs JSDoc
+- Complex algorithms need step-by-step comments
+- Non-obvious decisions need explanation
+- Performance optimizations need benchmarks
+
+### Project Documentation
+- README.md with quick start
+- ARCHITECTURE.md for system design
+- API.md for endpoint documentation
+- DEPLOYMENT.md for DevOps guide
+- TROUBLESHOOTING.md for common issues
+```
+
+---
+
+## 📄 `.claude/context/patterns-library.md`
+
+```markdown
+# Code Patterns Library
+
+## React Patterns
+
+### Custom Hook Pattern
+```typescript
+// Reusable data fetching hook with caching
+export function useUser(userId: string) {
+  const { data, error, isLoading, mutate } = useSWR(
+    userId ? `/api/users/${userId}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 60000,
+    }
+  );
+
+  return {
+    user: data,
+    error,
+    isLoading,
+    refresh: mutate,
+  };
+}
+```
+
+### Error Boundary Pattern
+```typescript
+export class ErrorBoundary extends Component<Props, State> {
+  state = { hasError: false, error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Error caught:', error, info);
+    captureException(error, { extra: info });
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <ErrorFallback error={this.state.error} />;
+    }
+    return this.props.children;
+  }
+}
+```
+
+### Optimistic Update Pattern
+```typescript
+async function updateUser(updates: Partial<User>) {
+  // Optimistically update UI
+  mutate(
+    `/api/users/${userId}`,
+    (current: User) => ({ ...current, ...updates }),
+    false
+  );
+
+  try {
+    // Make API call
+    const updated = await api.patch(`/users/${userId}`, updates);
+    
+    // Revalidate with server data
+    mutate(`/api/users/${userId}`, updated);
+  } catch (error) {
+    // Rollback on error
+    mutate(`/api/users/${userId}`);
+    toast.error('Failed to update user');
+  }
+}
+```
+
+### Compound Component Pattern
+```typescript
+interface DialogContextType {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+const DialogContext = createContext<DialogContextType>(null);
+
+export function Dialog({ children, ...props }) {
+  const [open, setOpen] = useState(false);
+  
+  return (
+    <DialogContext.Provider value={{ open, onOpenChange: setOpen }}>
+      <RadixDialog.Root open={open} onOpenChange={setOpen} {...props}>
+        {children}
+      </RadixDialog.Root>
+    </DialogContext.Provider>
+  );
+}
+
+Dialog.Trigger = function DialogTrigger({ children, ...props }) {
+  return <RadixDialog.Trigger {...props}>{children}</RadixDialog.Trigger>;
+};
+
+Dialog.Content = function DialogContent({ children, ...props }) {
+  return (
+    <RadixDialog.Portal>
+      <RadixDialog.Overlay className="dialog-overlay" />
+      <RadixDialog.Content className="dialog-content" {...props}>
+        {children}
+      </RadixDialog.Content>
+    </RadixDialog.Portal>
+  );
+};
+```
+
+## API Patterns
+
+### REST API Handler
+```typescript
+export async function handler(req: NextApiRequest, res: NextApiResponse) {
+  // Method routing
+  const handlers = {
+    GET: handleGet,
+    POST: handlePost,
+    PUT: handlePut,
+    DELETE: handleDelete,
+  };
+
+  const methodHandler = handlers[req.method as keyof typeof handlers];
+  
+  if (!methodHandler) {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    // Auth check
+    const session = await getSession(req);
+    if (!session) {
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
+
+    // Rate limiting
+    const rateLimitResult = await rateLimit(req);
+    if (!rateLimitResult.success) {
+      return res.status(429).json({ error: 'Too many requests' });
+    }
+
+    // Execute handler
+    await methodHandler(req, res, session);
+  } catch (error) {
+    console.error('API error:', error);
+    return res.status(500).json({ error: 'Internal server error' });
+  }
+}
+```
+
+### Server Action Pattern
+```typescript
+'use server';
+
+export async function createPost(formData: FormData) {
+  // Validate input
+  const validatedFields = CreatePostSchema.safeParse({
+    title: formData.get('title'),
+    content: formData.get('content'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // Auth check
+  const session = await auth();
+  if (!session) {
+    return { success: false, error: 'Unauthorized' };
+  }
+
+  try {
+    // Database operation
+    const post = await db.post.create({
+      data: {
+        ...validatedFields.data,
+        authorId: session.user.id,
+      },
+    });
+
+    // Revalidate cache
+    revalidatePath('/posts');
+    revalidateTag('posts');
+
+    return { success: true, data: post };
+  } catch (error) {
+    return { success: false, error: 'Failed to create post' };
+  }
+}
+```
+
+## Database Patterns
+
+### Repository Pattern
+```typescript
+export class UserRepository {
+  async findById(id: string): Promise<User | null> {
+    return db.user.findUnique({
+      where: { id },
+      include: { profile: true },
+    });
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return db.user.findUnique({
+      where: { email },
+    });
+  }
+
+  async create(data: CreateUserInput): Promise<User> {
+    return db.user.create({
+      data: {
+        ...data,
+        profile: {
+          create: {},
+        },
+      },
+    });
+  }
+
+  async update(id: string, data: UpdateUserInput): Promise<User> {
+    return db.user.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: string): Promise<void> {
+    await db.user.delete({
+      where: { id },
+    });
+  }
+}
+```
+
+### Transaction Pattern
+```typescript
+export async function transferCredits(
+  fromUserId: string,
+  toUserId: string,
+  amount: number
+) {
+  return await db.$transaction(async (tx) => {
+    // Check balance
+    const sender = await tx.user.findUnique({
+      where: { id: fromUserId },
+    });
+
+    if (!sender || sender.credits < amount) {
+      throw new Error('Insufficient credits');
+    }
+
+    // Deduct from sender
+    await tx.user.update({
+      where: { id: fromUserId },
+      data: { credits: { decrement: amount } },
+    });
+
+    // Add to receiver
+    await tx.user.update({
+      where: { id: toUserId },
+      data: { credits: { increment: amount } },
+    });
+
+    // Log transaction
+    await tx.transaction.create({
+      data: {
+        fromUserId,
+        toUserId,
+        amount,
+        type: 'TRANSFER',
+      },
+    });
+
+    return { success: true };
+  });
+}
+```
+
+## Performance Patterns
+
+### Lazy Loading Pattern
+```typescript
+const HeavyComponent = lazy(() => import('./HeavyComponent'));
+
+export function App() {
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <HeavyComponent />
+    </Suspense>
+  );
+}
+```
+
+### Debounce Pattern
+```typescript
+export function useDebounce<T>(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+
+// Usage
+const searchTerm = useDebounce(input, 500);
+```
+
+### Memoization Pattern
+```typescript
+export const ExpensiveList = memo(
+  ({ items, onItemClick }: Props) => {
+    const processedItems = useMemo(
+      () => items.map(item => processItem(item)),
+      [items]
+    );
+
+    const handleClick = useCallback(
+      (id: string) => {
+        onItemClick(id);
+      },
+      [onItemClick]
+    );
+
+    return (
+      <VirtualList
+        items={processedItems}
+        onItemClick={handleClick}
+      />
+    );
+  },
+  (prevProps, nextProps) => {
+    return (
+      prevProps.items === nextProps.items &&
+      prevProps.onItemClick === nextProps.onItemClick
+    );
+  }
+);
+```
+
+## Security Patterns
+
+### Input Sanitization
+```typescript
+import DOMPurify from 'isomorphic-dompurify';
+
+export function sanitizeInput(input: string): string {
+  return DOMPurify.sanitize(input, {
+    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a'],
+    ALLOWED_ATTR: ['href'],
+  });
+}
+```
+
+### CSRF Protection
+```typescript
+export async function validateCSRFToken(req: Request): Promise<boolean> {
+  const token = req.headers.get('x-csrf-token');
+  const sessionToken = await getSessionToken(req);
+  
+  return token === sessionToken;
+}
+```
+
+### Rate Limiting
+```typescript
+const rateLimiter = new Map();
+
+export async function rateLimit(
+  identifier: string,
+  limit: number = 10,
+  window: number = 60000
+): Promise<{ success: boolean; remaining: number }> {
+  const now = Date.now();
+  const userLimits = rateLimiter.get(identifier) || [];
+  
+  const recentRequests = userLimits.filter(
+    (timestamp: number) => now - timestamp < window
+  );
+  
+  if (recentRequests.length >= limit) {
+    return { success: false, remaining: 0 };
+  }
+  
+  recentRequests.push(now);
+  rateLimiter.set(identifier, recentRequests);
+  
+  return { success: true, remaining: limit - recentRequests.length - 1 };
+}
+```
+```
+
+---
+
+## 📄 `.claude/context/testing-strategy.md`
+
+```markdown
+# Testing Strategy
+
+## Testing Pyramid
+```
+        E2E (10%)
+       /    \
+    Integration (30%)
+    /        \
+   Unit Tests (60%)
+```
+
+## Unit Testing
+
+### Component Testing
+```typescript
+import { render, screen, fireEvent } from '@testing-library/react';
+import { UserProfile } from './UserProfile';
+
+describe('UserProfile', () => {
+  it('displays user information', () => {
+    const user = { id: '1', name: 'John Doe', email: 'john@example.com' };
+    
+    render(<UserProfile user={user} />);
+    
+    expect(screen.getByText('John Doe')).toBeInTheDocument();
+    expect(screen.getByText('john@example.com')).toBeInTheDocument();
+  });
+
+  it('handles edit mode', async () => {
+    const user = { id: '1', name: 'John Doe', email: 'john@example.com' };
+    const onSave = vi.fn();
+    
+    render(<UserProfile user={user} onSave={onSave} />);
+    
+    // Enter edit mode
+    fireEvent.click(screen.getByRole('button', { name: /edit/i }));
+    
+    // Change name
+    const input = screen.getByLabelText(/name/i);
+    fireEvent.change(input, { target: { value: 'Jane Doe' } });
+    
+    // Save changes
+    fireEvent.click(screen.getByRole('button', { name: /save/i }));
+    
+    expect(onSave).toHaveBeenCalledWith({
+      ...user,
+      name: 'Jane Doe',
+    });
+  });
+});
+```
+
+### Hook Testing
+```typescript
+import { renderHook, act } from '@testing-library/react';
+import { useCounter } from './useCounter';
+
+describe('useCounter', () => {
+  it('increments counter', () => {
+    const { result } = renderHook(() => useCounter());
+    
+    expect(result.current.count).toBe(0);
+    
+    act(() => {
+      result.current.increment();
+    });
+    
+    expect(result.current.count).toBe(1);
+  });
+
+  it('respects max value', () => {
+    const { result } = renderHook(() => useCounter({ max: 5 }));
+    
+    act(() => {
+      for (let i = 0; i < 10; i++) {
+        result.current.increment();
+      }
+    });
+    
+    expect(result.current.count).toBe(5);
+  });
+});
+```
+
+### API Testing
+```typescript
+import { createMocks } from 'node-mocks-http';
+import handler from '@/app/api/users/route';
+
+describe('/api/users', () => {
+  it('creates a new user', async () => {
+    const { req, res } = createMocks({
+      method: 'POST',
+      body: {
+        name: 'John Doe',
+        email: 'john@example.com',
+      },
+    });
+
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(201);
+    
+    const json = JSON.parse(res._getData());
+    expect(json).toHaveProperty('id');
+    expect(json.name).toBe('John Doe');
+  });
+
+  it('validates email format', async () => {
+    const { req, res } = createMocks({
+      method: 'POST',
+      body: {
+        name: 'John Doe',
+        email: 'invalid-email',
+      },
+    });
+
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(400);
+    expect(JSON.parse(res._getData())).toHaveProperty('error');
+  });
+});
+```
+
+## Integration Testing
+
+### Database Integration
+```typescript
+import { PrismaClient } from '@prisma/client';
+import { UserService } from './UserService';
+
+describe('UserService Integration', () => {
+  let prisma: PrismaClient;
+  let userService: UserService;
+
+  beforeAll(() => {
+    prisma = new PrismaClient();
+    userService = new UserService(prisma);
+  });
+
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
+  beforeEach(async () => {
+    await prisma.user.deleteMany();
+  });
+
+  it('creates and retrieves a user', async () => {
+    const userData = {
+      email: 'test@example.com',
+      name: 'Test User',
+    };
+
+    const created = await userService.create(userData);
+    expect(created.id).toBeDefined();
+
+    const retrieved = await userService.findById(created.id);
+    expect(retrieved?.email).toBe(userData.email);
+  });
+
+  it('handles duplicate emails', async () => {
+    const userData = {
+      email: 'duplicate@example.com',
+      name: 'User 1',
+    };
+
+    await userService.create(userData);
+
+    await expect(
+      userService.create({ ...userData, name: 'User 2' })
+    ).rejects.toThrow();
+  });
+});
+```
+
+## E2E Testing
+
+### Playwright Tests
+```typescript
+import { test, expect } from '@playwright/test';
+
+test.describe('User Authentication Flow', () => {
+  test('user can sign up, sign in, and sign out', async ({ page }) => {
+    // Navigate to signup
+    await page.goto('/signup');
+    
+    // Fill signup form
+    await page.fill('[name="email"]', 'newuser@example.com');
+    await page.fill('[name="password"]', 'SecurePassword123!');
+    await page.fill('[name="confirmPassword"]', 'SecurePassword123!');
+    
+    // Submit form
+    await page.click('button[type="submit"]');
+    
+    // Should redirect to dashboard
+    await expect(page).toHaveURL('/dashboard');
+    await expect(page.getByText('Welcome')).toBeVisible();
+    
+    // Sign out
+    await page.click('button:has-text("Sign Out")');
+    await expect(page).toHaveURL('/');
+    
+    // Sign back in
+    await page.goto('/signin');
+    await page.fill('[name="email"]', 'newuser@example.com');
+    await page.fill('[name="password"]', 'SecurePassword123!');
+    await page.click('button[type="submit"]');
+    
+    await expect(page).toHaveURL('/dashboard');
+  });
+});
+
+test.describe('Critical User Flows', () => {
+  test('user can complete purchase', async ({ page }) => {
+    // Login first
+    await page.goto('/signin');
+    await page.fill('[name="email"]', 'test@example.com');
+    await page.fill('[name="password"]', 'password');
+    await page.click('button[type="submit"]');
+    
+    // Browse products
+    await page.goto('/products');
+    await page.click('text=Premium Plan');
+    
+    // Add to cart
+    await page.click('button:has-text("Add to Cart")');
+    
+    // Checkout
+    await page.goto('/checkout');
+    
+    // Fill payment details (using Stripe test card)
+    await page.frameLocator('iframe').fill('[name="cardnumber"]', '4242424242424242');
+    await page.frameLocator('iframe').fill('[name="exp-date"]', '12/25');
+    await page.frameLocator('iframe').fill('[name="cvc"]', '123');
+    
+    // Complete purchase
+    await page.click('button:has-text("Complete Purchase")');
+    
+    // Verify success
+    await expect(page).toHaveURL('/success');
+    await expect(page.getByText('Thank you for your purchase')).toBeVisible();
+  });
+});
+```
+
+## Performance Testing
+
+### Load Testing with k6
+```javascript
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '2m', target: 100 }, // Ramp up
+    { duration: '5m', target: 100 }, // Stay at 100 users
+    { duration: '2m', target: 200 }, // Spike to 200
+    { duration: '5m', target: 200 }, // Stay at 200
+    { duration: '2m', target: 0 },   // Ramp down
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<500'], // 95% of requests under 500ms
+    http_req_failed: ['rate<0.1'],    // Error rate under 10%
+  },
+};
+
+export default function () {
+  // Test homepage
+  let response = http.get('https://app.com');
+  check(response, {
+    'homepage loads': (r) => r.status === 200,
+    'homepage fast': (r) => r.timings.duration < 200,
+  });
+
+  sleep(1);
+
+  // Test API endpoint
+  response = http.get('https://app.com/api/products');
+  check(response, {
+    'API responds': (r) => r.status === 200,
+    'API fast': (r) => r.timings.duration < 100,
+  });
+
+  sleep(1);
+}
+```
+
+## Test Configuration
+
+### Vitest Config
+```typescript
+// vitest.config.ts
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./test/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      exclude: [
+        'node_modules/',
+        'test/',
+        '*.config.ts',
+        '.next/',
+      ],
+      thresholds: {
+        lines: 85,
+        functions: 85,
+        branches: 85,
+        statements: 85,
+      },
+    },
+  },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+});
+```
+
+### Playwright Config
+```typescript
+// playwright.config.ts
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: 'html',
+  use: {
+    baseURL: 'http://localhost:3000',
+    trace: 'on-first-retry',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'Mobile Safari',
+      use: { ...devices['iPhone 12'] },
+    },
+  ],
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+});
+```
+
+## Testing Best Practices
+
+1. **Test Behavior, Not Implementation**
+   - Focus on what the user sees/experiences
+   - Don't test internal state directly
+
+2. **Use Testing Library Queries Properly**
+   - Prefer `getByRole` over `getByTestId`
+   - Use `findBy` for async elements
+   - Use `queryBy` when testing absence
+
+3. **Mock External Dependencies**
+   - Database calls in unit tests
+   - API calls in component tests
+   - Third-party services
+
+4. **Test Data Management**
+   - Use factories for test data
+   - Reset database between tests
+   - Use realistic data
+
+5. **Continuous Testing**
+   - Run tests on every commit
+   - Block merge if tests fail
+   - Monitor test execution time
+```
+
+---
+
+## 📄 `.claude/context/deployment-guide.md`
+
+```markdown
+# Deployment Guide
+
+## Deployment Environments
+
+### Local Development
+```bash
+# Setup
+npm install
+cp .env.example .env.local
+# Configure local environment variables
+
+# Run
+npm run dev
+# Access at http://localhost:3000
+```
+
+### Preview (Branch Deployments)
+- Auto-deployed on every PR
+- URL: `https://<branch>-<project>.vercel.app`
+- Uses preview environment variables
+- Expires after 7 days of inactivity
+
+### Staging
+- Auto-deployed on merge to `main`
+- URL: `https://staging.app.com`
+- Uses staging database
+- Full monitoring enabled
+
+### Production
+- Manual deployment with approval
+- URL: `https://app.com`
+- Blue-green deployment
+- Full backup before deploy
+
+## Vercel Deployment
+
+### Initial Setup
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Link project
+vercel link
+
+# Configure environment variables
+vercel env add DATABASE_URL production
+vercel env add NEXT_PUBLIC_APP_URL production
+# ... add all required env vars
+```
+
+### Deployment Commands
+```bash
+# Deploy to preview
+vercel
+
+# Deploy to production
+vercel --prod
+
+# Deploy with specific environment
+vercel --env production
+
+# Rollback
+vercel rollback
+```
+
+### vercel.json Configuration
+```json
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "regions": ["iad1"],
+  "functions": {
+    "app/api/*": {
+      "maxDuration": 10
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/daily",
+      "schedule": "0 0 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/old-path",
+      "destination": "/new-path",
+      "permanent": true
+    }
+  ]
+}
+```
+
+## Railway Deployment (Alternative)
+
+### Setup
+```bash
+# Install Railway CLI
+npm i -g @railway/cli
+
+# Login
+railway login
+
+# Initialize project
+railway init
+
+# Link to GitHub
+railway link
+```
+
+### Configuration
+```toml
+# railway.toml
+[build]
+builder = "nixpacks"
+buildCommand = "npm run build"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[environment]
+NODE_ENV = "production"
+```
+
+## Docker Deployment
+
+### Dockerfile
+```dockerfile
+# Multi-stage build
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+
+ENV PORT 3000
+
+CMD ["node", "server.js"]
+```
+
+### Docker Compose
+```yaml
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+```
+
+## Database Migrations
+
+### Migration Strategy
+```bash
+# Create migration
+npm run db:migrate:create add_users_table
+
+# Run migrations
+npm run db:migrate:up
+
+# Rollback
+npm run db:migrate:down
+
+# Production migration
+npm run db:migrate:deploy
+```
+
+### Safe Migration Practices
+1. Always backup before migration
+2. Test migrations in staging first
+3. Use transactions when possible
+4. Plan for rollback
+5. Monitor after deployment
+
+## CI/CD Pipeline
+
+### GitHub Actions
+```yaml
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm run test
+      - run: npm run build
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Vercel
+        run: |
+          npm i -g vercel
+          vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+      
+      - name: Run E2E Tests
+        run: npm run test:e2e
+      
+      - name: Notify Slack
+        uses: slackapi/slack-github-action@v1
+        with:
+          payload: |
+            {
+              "text": "Deployment successful! 🚀",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "Deployed to production: ${{ github.sha }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
+```
+
+## Monitoring Setup
+
+### Health Check Endpoint
+```typescript
+// app/api/health/route.ts
+export async function GET() {
+  try {
+    // Check database
+    await db.ping();
+    
+    // Check Redis
+    await redis.ping();
+    
+    // Check external services
+    const checks = {
+      database: 'healthy',
+      redis: 'healthy',
+      stripe: await checkStripe(),
+      email: await checkEmail(),
+    };
+    
+    const allHealthy = Object.values(checks).every(
+      status => status === 'healthy'
+    );
+    
+    return NextResponse.json(
+      {
+        status: allHealthy ? 'healthy' : 'degraded',
+        checks,
+        timestamp: new Date().toISOString(),
+      },
+      { status: allHealthy ? 200 : 503 }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      {
+        status: 'unhealthy',
+        error: error.message,
+      },
+      { status: 503 }
+    );
+  }
+}
+```
+
+### Sentry Configuration
+```typescript
+// sentry.client.config.ts
+import * as Sentry from '@sentry/nextjs';
+
+Sentry.init({
+  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  environment: process.env.NODE_ENV,
+  tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+  integrations: [
+    new Sentry.BrowserTracing(),
+    new Sentry.Replay(),
+  ],
+  replaysSessionSampleRate: 0.1,
+  replaysOnErrorSampleRate: 1.0,
+  beforeSend(event, hint) {
+    // Filter out sensitive data
+    if (event.request?.cookies) {
+      delete event.request.cookies;
+    }
+    return event;
+  },
+});
+```
+
+## Rollback Procedures
+
+### Immediate Rollback
+```bash
+# Vercel
+vercel rollback
+
+# Railway
+railway rollback
+
+# Docker
+docker-compose down
+docker-compose up -d --build prev-version
+```
+
+### Database Rollback
+```bash
+# Backup current state
+pg_dump $DATABASE_URL > backup_$(date +%s).sql
+
+# Rollback migration
+npm run db:migrate:down
+
+# If needed, restore from backup
+psql $DATABASE_URL < backup_timestamp.sql
+```
+
+## Post-Deployment Checklist
+
+- [ ] Health check passing
+- [ ] Smoke tests passing
+- [ ] No error spike in monitoring
+- [ ] Performance metrics normal
+- [ ] Database migrations successful
+- [ ] Feature flags configured
+- [ ] CDN cache purged if needed
+- [ ] Team notified
+- [ ] Documentation updated
+- [ ] Customer communication sent (if needed)
+```
+
+---
+
+## 📄 `.claude/context/troubleshooting.md`
+
+```markdown
+# Troubleshooting Guide
+
+## Common Issues & Solutions
+
+### Build Failures
+
+#### TypeScript Errors
+```bash
+# Error: Type 'X' is not assignable to type 'Y'
+Solution:
+1. Run type check locally: npm run type-check
+2. Fix type errors
+3. If using 'any', replace with proper types
+4. Check tsconfig.json strict settings
+```
+
+#### Module Not Found
+```bash
+# Error: Cannot find module '@/components/...'
+Solution:
+1. Check import path matches file location
+2. Verify tsconfig paths configuration
+3. Clear Next.js cache: rm -rf .next
+4. Reinstall dependencies: rm -rf node_modules && npm install
+```
+
+#### Out of Memory
+```bash
+# Error: JavaScript heap out of memory
+Solution:
+1. Increase Node memory: NODE_OPTIONS="--max-old-space-size=4096" npm run build
+2. Check for memory leaks in components
+3. Optimize bundle size
+4. Enable SWC minification in next.config.js
+```
+
+### Runtime Errors
+
+#### Hydration Mismatch
+```typescript
+// Error: Text content does not match server-rendered HTML
+Solution:
+1. Ensure consistent rendering between server and client
+2. Avoid using Date() or Math.random() without useEffect
+3. Check for browser-only APIs used during SSR
+
+// Fix example:
+const [mounted, setMounted] = useState(false);
+
+useEffect(() => {
+  setMounted(true);
+}, []);
+
+if (!mounted) return null;
+```
+
+#### Database Connection Issues
+```bash
+# Error: Can't reach database server
+Solution:
+1. Check DATABASE_URL format
+2. Verify network connectivity
+3. Check connection pool settings
+4. Implement retry logic:
+
+const prisma = new PrismaClient({
+  datasources: {
+    db: {
+      url: process.env.DATABASE_URL,
+    },
+  },
+  log: ['error', 'warn'],
+  errorFormat: 'pretty',
+});
+
+// Retry logic
+async function withRetry(fn, retries = 3) {
+  try {
+    return await fn();
+  } catch (error) {
+    if (retries > 0) {
+      await new Promise(r => setTimeout(r, 1000));
+      return withRetry(fn, retries - 1);
+    }
+    throw error;
+  }
+}
+```
+
+#### API Rate Limiting
+```typescript
+// Error: 429 Too Many Requests
+Solution:
+1. Implement exponential backoff
+2. Add request queuing
+3. Cache API responses
+
+// Rate limit helper
+const rateLimiter = new Map();
+
+export async function withRateLimit(key: string, fn: Function) {
+  const now = Date.now();
+  const timestamps = rateLimiter.get(key) || [];
+  const recentRequests = timestamps.filter(t => now - t < 60000);
+  
+  if (recentRequests.length >= 10) {
+    const oldestRequest = recentRequests[0];
+    const waitTime = 60000 - (now - oldestRequest);
+    await new Promise(r => setTimeout(r, waitTime));
+  }
+  
+  recentRequests.push(now);
+  rateLimiter.set(key, recentRequests);
+  
+  return fn();
+}
+```
+
+### Performance Issues
+
+#### Slow Page Load
+```bash
+# Diagnosis:
+1. Run Lighthouse audit
+2. Check bundle analyzer: npm run analyze
+3. Review Network tab in DevTools
+
+# Solutions:
+- Enable static generation where possible
+- Implement code splitting
+- Optimize images with next/image
+- Lazy load heavy components
+- Add resource hints: <link rel="preconnect">
+```
+
+#### High Memory Usage
+```typescript
+// Memory leak detection
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
+  const measure = () => {
+    if (performance.memory) {
+      console.log('Memory:', {
+        used: Math.round(performance.memory.usedJSHeapSize / 1048576),
+        total: Math.round(performance.memory.totalJSHeapSize / 1048576),
+        limit: Math.round(performance.memory.jsHeapSizeLimit / 1048576),
+      });
+    }
+  };
+  
+  setInterval(measure, 5000);
+}
+
+// Common causes:
+1. Event listeners not cleaned up
+2. Timers not cleared
+3. Large objects in closure scope
+4. Infinite re-renders
+```
+
+### Authentication Issues
+
+#### Session Problems
+```typescript
+// Error: User logged out unexpectedly
+Solution:
+1. Check session expiry settings
+2. Verify token refresh logic
+3. Ensure consistent session storage
+
+// Session refresh pattern
+export async function getSession() {
+  let session = await getServerSession();
+  
+  if (session && isExpiringSoon(session)) {
+    session = await refreshSession(session);
+  }
+  
+  return session;
+}
+```
+
+#### OAuth Failures
+```bash
+# Error: OAuth callback failed
+Solution:
+1. Verify redirect URLs in provider settings
+2. Check environment variables
+3. Ensure HTTPS in production
+4. Add error handling:
+
+// app/api/auth/callback/route.ts
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const code = searchParams.get('code');
+    const error = searchParams.get('error');
+    
+    if (error) {
+      return redirect(`/auth/error?message=${error}`);
+    }
+    
+    // Process OAuth callback
+  } catch (error) {
+    console.error('OAuth error:', error);
+    return redirect('/auth/error');
+  }
+}
+```
+
+### Deployment Issues
+
+#### Environment Variables Missing
+```bash
+# Error: X is not defined
+Solution:
+1. Check .env.local for local development
+2. Verify variables in deployment platform
+3. Ensure build-time vs runtime variables
+
+# Debug helper
+console.log('Environment check:', {
+  nodeEnv: process.env.NODE_ENV,
+  hasDb: !!process.env.DATABASE_URL,
+  hasAuth: !!process.env.NEXTAUTH_SECRET,
+});
+```
+
+#### Build Timeout
+```bash
+# Error: Build exceeded maximum time
+Solution:
+1. Optimize build process
+2. Use incremental static regeneration
+3. Split large pages
+4. Increase timeout limit:
+
+// vercel.json
+{
+  "functions": {
+    "app/api/*": {
+      "maxDuration": 30
+    }
+  }
+}
+```
+
+## Debug Tools & Commands
+
+### Useful Debug Commands
+```bash
+# Clear all caches
+rm -rf .next node_modules package-lock.json
+npm install
+npm run dev
+
+# Check bundle size
+npm run build
+npm run analyze
+
+# Database debugging
+npx prisma studio
+npx prisma db push --force-reset
+
+# Check for vulnerabilities
+npm audit
+npm audit fix
+
+# Type checking
+npx tsc --noEmit --watch
+
+# Find large dependencies
+npx bundle-phobia-cli package-name
+```
+
+### Debug Components
+```typescript
+// Debug component for development
+export function DebugInfo({ data }: { data: any }) {
+  if (process.env.NODE_ENV === 'production') return null;
+  
+  return (
+    <pre className="p-4 bg-gray-100 rounded overflow-auto text-xs">
+      {JSON.stringify(data, null, 2)}
+    </pre>
+  );
+}
+
+// Performance profiler
+export function withProfiler<T extends React.ComponentType<any>>(
+  Component: T,
+  name: string
+): T {
+  if (process.env.NODE_ENV === 'production') return Component;
+  
+  return ((props: any) => {
+    useEffect(() => {
+      console.time(`${name} render`);
+      return () => console.timeEnd(`${name} render`);
+    });
+    
+    return <Component {...props} />;
+  }) as T;
+}
+```
+
+## Error Reporting Template
+
+When reporting issues:
+
+```markdown
+### Environment
+- Node version:
+- Next.js version:
+- Database:
+- Deployment platform:
+
+### Description
+What happened vs what was expected
+
+### Steps to Reproduce
+1. 
+2. 
+3. 
+
+### Error Message
+\`\`\`
+Paste full error here
+\`\`\`
+
+### Attempted Solutions
+- [ ] Cleared cache
+- [ ] Reinstalled dependencies
+- [ ] Checked environment variables
+- [ ] Reviewed recent changes
+
+### Additional Context
+Screenshots, logs, etc.
+```
+
+## Emergency Procedures
+
+### Site Down
+1. Check status page
+2. Verify deployment status
+3. Check error logs
+4. Rollback if needed
+5. Communicate with users
+
+### Data Loss Prevention
+1. Enable point-in-time recovery
+2. Regular automated backups
+3. Test restore procedures
+4. Keep backup retention policy
+
+### Security Incident
+1. Isolate affected systems
+2. Preserve evidence
+3. Patch vulnerability
+4. Reset credentials
+5. Notify affected users
+6. Post-mortem analysis
+```
+
+---
+
+## 📄 `.claude/claude-code.config.json`
+
+```json
+{
+  "project": {
+    "name": "VibeCoding Perfect Starter",
+    "type": "nextjs-fullstack",
+    "version": "1.0.0",
+    "description": "Rapid MVP development with production-ready quality"
+  },
+  "preferences": {
+    "framework": "next@14",
+    "language": "typescript",
+    "styling": "tailwind",
+    "components": "shadcn-ui",
+    "packageManager": "npm",
+    "testing": "vitest",
+    "linting": "eslint",
+    "formatting": "prettier"
+  },
+  "codeGeneration": {
+    "alwaysIncludeTypes": true,
+    "preferFunctionalComponents": true,
+    "useStrictMode": true,
+    "generateTests": true,
+    "includeErrorHandling": true,
+    "includeLoadingStates": true,
+    "includeAccessibility": true
+  },
+  "context": {
+    "files": [
+      ".claude/context/project-context.md",
+      ".claude/context/coding-standards.md",
+      ".claude/context/tech-stack.md",
+      ".claude/context/workflow-rules.md",
+      ".claude/context/patterns-library.md",
+      ".claude/context/testing-strategy.md",
+      ".claude/context/deployment-guide.md",
+      ".claude/context/troubleshooting.md"
+    ],
+    "autoLoad": true,
+    "refreshInterval": 3600
+  },
+  "behavior": {
+    "autoFixLintErrors": true,
+    "suggestOptimizations": true,
+    "explainComplexCode": true,
+    "provideAlternatives": true,
+    "includePerformanceNotes": true,
+    "securityFirst": true
+  },
+  "responses": {
+    "style": "concise",
+    "includeExamples": true,
+    "showDiff": true,
+    "explainDecisions": true
+  },
+  "automation": {
+    "preCommitChecks": [
+      "type-check",
+      "lint",
+      "test",
+      "build"
+    ],
+    "autoFormat": true,
+    "autoImport": true,
+    "generateDocs": true
+  },
+  "integrations": {
+    "vscode": {
+      "enabled": true,
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "prisma.prisma"
+      ]
+    },
+    "github": {
+      "enabled": true,
+      "prTemplate": true,
+      "issueTemplate": true,
+      "codeowners": true
+    }
+  },
+  "qualityGates": {
+    "coverage": 85,
+    "complexity": 10,
+    "duplicateCode": 3,
+    "performanceBudget": {
+      "bundleSize": 300,
+      "firstLoad": 3,
+      "lighthouse": 90
+    }
+  }
+}
+```
