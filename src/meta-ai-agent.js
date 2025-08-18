@@ -60,7 +60,7 @@ CORE DIRECTIVES:
       throw new Error('Meta AI Agent must be initialized first');
     }
     
-    metaLogger.debug('Starting task analysis', { task: task.substring(0, 50) + '...' });
+    metaLogger.debug('Starting task analysis', { task: `${task.substring(0, 50)}...` });
 
     const analysis = {
       complexity: this.assessComplexity(task),

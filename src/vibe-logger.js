@@ -85,7 +85,7 @@ class VibeLogger {
     const logFile = path.join(this.logDir, `vibe-${new Date().toISOString().split('T')[0]}.log`);
     const { fileMessage } = this.formatMessage(level, message);
     
-    fs.appendFileSync(logFile, fileMessage + '\n');
+    fs.appendFileSync(logFile, `${fileMessage}\n`);
   }
   
   log(level, message, context = {}) {

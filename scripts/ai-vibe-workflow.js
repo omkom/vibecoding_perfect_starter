@@ -122,8 +122,8 @@ const executeAIWorkflow = async (context = 'AI-enhanced development workflow') =
     log(`\n${COLORS.BOLD}${COLORS.CYAN}🎯 Meta AI Summary:${COLORS.RESET}`);
     log(`   • Complexity: ${analysis.complexity}`);
     log(`   • Quality Score: ${starter.getAgentLeader().getCrewStatus().performance}/100`);
-    log(`   • Enterprise Ready: ✅`);
-    log(`   • All AI components: Online and optimized`);
+    log('   • Enterprise Ready: ✅');
+    log('   • All AI components: Online and optimized');
     
     return {
       success: true,

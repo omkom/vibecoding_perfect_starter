@@ -29,39 +29,39 @@ const displayHelp = () => {
   log(`\n${COLORS.BOLD}VibeCoding CLI Commands:${COLORS.RESET}\n`);
   
   log(`${COLORS.BLUE}🚀 Core Workflows:${COLORS.RESET}`);
-  log(`  vibe new <name>        Create new AI-optimized project`);
-  log(`  vibe flow              Run complete development workflow`);
-  log(`  vibe ai                AI-enhanced workflow with meta analysis`);
-  log(`  vibe commit            Smart commit with AI-generated message`);
+  log('  vibe new <name>        Create new AI-optimized project');
+  log('  vibe flow              Run complete development workflow');
+  log('  vibe ai                AI-enhanced workflow with meta analysis');
+  log('  vibe commit            Smart commit with AI-generated message');
   
   log(`\n${COLORS.YELLOW}🧪 Development:${COLORS.RESET}`);
-  log(`  vibe test              Run comprehensive test suite`);
-  log(`  vibe test:gen          Generate tests for new code`);
-  log(`  vibe build             Build and quality check`);
-  log(`  vibe dev               Start development environment`);
+  log('  vibe test              Run comprehensive test suite');
+  log('  vibe test:gen          Generate tests for new code');
+  log('  vibe build             Build and quality check');
+  log('  vibe dev               Start development environment');
   
   log(`\n${COLORS.MAGENTA}🤖 AI Tools:${COLORS.RESET}`);
-  log(`  vibe prompt <type>     Generate enterprise prompts`);
-  log(`  vibe analyze <task>    Meta AI task analysis`);
-  log(`  vibe orchestrate       Project orchestration`);
+  log('  vibe prompt <type>     Generate enterprise prompts');
+  log('  vibe analyze <task>    Meta AI task analysis');
+  log('  vibe orchestrate       Project orchestration');
   
   log(`\n${COLORS.GREEN}🔧 Utilities:${COLORS.RESET}`);
-  log(`  vibe init              Initialize project with hooks`);
-  log(`  vibe status            Show project status`);
-  log(`  vibe help              Show this help`);
+  log('  vibe init              Initialize project with hooks');
+  log('  vibe status            Show project status');
+  log('  vibe help              Show this help');
   
   log(`\n${COLORS.CYAN}Examples:${COLORS.RESET}`);
-  log(`  vibe new my-saas-app`);
-  log(`  vibe flow`);
-  log(`  vibe prompt vibe-coding --mission "Build auth system"`);
-  log(`  vibe ai`);
+  log('  vibe new my-saas-app');
+  log('  vibe flow');
+  log('  vibe prompt vibe-coding --mission "Build auth system"');
+  log('  vibe ai');
 };
 
 const commands = {
   'new': (projectName) => {
     if (!projectName) {
       log(`${COLORS.RED}Error: Project name required${COLORS.RESET}`);
-      log(`Usage: vibe new <project-name>`);
+      log('Usage: vibe new <project-name>');
       return;
     }
     
@@ -76,7 +76,7 @@ const commands = {
       log(`${COLORS.GREEN}✅ Project created successfully!${COLORS.RESET}`);
       log(`${COLORS.CYAN}Next steps:${COLORS.RESET}`);
       log(`  cd ${projectName}`);
-      log(`  vibe dev`);
+      log('  vibe dev');
     } catch (error) {
       log(`${COLORS.RED}❌ Failed to create project: ${error.message}${COLORS.RESET}`);
     }
@@ -162,12 +162,12 @@ const commands = {
       const gitStatus = execSync('git status --porcelain', { encoding: 'utf8' });
       const hasChanges = gitStatus.trim().length > 0;
       
-      log(`Git: ${hasChanges ? COLORS.YELLOW + 'Changes pending' : COLORS.GREEN + 'Clean'} ${COLORS.RESET}`);
+      log(`Git: ${hasChanges ? `${COLORS.YELLOW}Changes pending` : `${COLORS.GREEN}Clean`} ${COLORS.RESET}`);
       
       const testResult = execSync('npm test 2>/dev/null || echo "FAILED"', { encoding: 'utf8' });
       const testsPass = !testResult.includes('FAILED');
       
-      log(`Tests: ${testsPass ? COLORS.GREEN + 'Passing' : COLORS.RED + 'Failing'} ${COLORS.RESET}`);
+      log(`Tests: ${testsPass ? `${COLORS.GREEN}Passing` : `${COLORS.RED}Failing`} ${COLORS.RESET}`);
       
       log(`AI Components: ${COLORS.GREEN}Ready${COLORS.RESET}`);
       log(`Workflow: ${COLORS.GREEN}Configured${COLORS.RESET}`);
@@ -193,7 +193,7 @@ const main = () => {
   const handler = commands[command];
   if (!handler) {
     log(`${COLORS.RED}❌ Unknown command: ${command}${COLORS.RESET}`);
-    log(`Run 'vibe help' for available commands`);
+    log('Run \'vibe help\' for available commands');
     return;
   }
 
