@@ -113,7 +113,7 @@ const executeAIWorkflow = async (context = 'AI-enhanced development workflow') =
     // Execute standard vibe workflow with AI enhancement
     log(`\n${COLORS.YELLOW}🔄 Executing Enhanced Vibe Workflow...${COLORS.RESET}`);
     
-    const workflowResult = execSync('npm run vibe', { 
+    execSync('npm run vibe', { 
       encoding: 'utf8',
       stdio: 'pipe'
     });

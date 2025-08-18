@@ -164,7 +164,7 @@ class WorkflowOrchestrator {
     return validation;
   }
 
-  calculateQualityScore(step, execution) {
+  calculateQualityScore(_step, _execution) {
     // Quality scoring algorithm based on step complexity and execution mode
     const baseScore = 8;
     const modeBonus = {
@@ -176,7 +176,7 @@ class WorkflowOrchestrator {
     return Math.min(10, baseScore + modeBonus[this.currentMode]);
   }
 
-  shouldAbortOnFailure(step, execution) {
+  shouldAbortOnFailure(step, _execution) {
     // Critical steps that should abort workflow on failure
     const criticalSteps = [4, 6, 7, 9]; // Architecture, Development, Testing, Security
     return criticalSteps.includes(step.step);

@@ -98,7 +98,7 @@ CORE DIRECTIVES:
     };
   }
 
-  identifyRisks(task) {
+  identifyRisks(_task) {
     return {
       technical: ['Scalability bottlenecks', 'Integration complexity', 'Performance degradation'],
       business: ['Timeline pressure', 'Resource allocation', 'Stakeholder alignment'],
@@ -107,7 +107,7 @@ CORE DIRECTIVES:
     };
   }
 
-  generateRecommendations(task) {
+  generateRecommendations(_task) {
     return {
       immediate: [
         'Validate all requirements with stakeholders',
@@ -127,7 +127,7 @@ CORE DIRECTIVES:
     };
   }
 
-  performSelfValidation(task) {
+  performSelfValidation(_task) {
     const validationChecks = [
       'Are all requirements clearly defined?',
       'Have I considered enterprise constraints?',
@@ -146,19 +146,19 @@ CORE DIRECTIVES:
     };
   }
 
-  parseFunctionalRequirements(task) {
+  parseFunctionalRequirements(_task) {
     return ['Core functionality implementation', 'User interaction handling', 'Data processing logic'];
   }
 
-  parseNonFunctionalRequirements(task) {
+  parseNonFunctionalRequirements(_task) {
     return ['Performance optimization', 'Security hardening', 'Scalability architecture'];
   }
 
-  parseConstraints(task) {
+  parseConstraints(_task) {
     return ['Budget limitations', 'Timeline requirements', 'Technology stack restrictions'];
   }
 
-  parsePriorities(task) {
+  parsePriorities(_task) {
     return ['Critical path items', 'High-value features', 'Risk mitigation tasks'];
   }
 

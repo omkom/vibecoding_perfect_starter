@@ -30,6 +30,7 @@ module.exports = {
     'dist/',
     'build/',
     'package-lock.json',
-    'package.json'
+    'package.json',
+    'vibecoding-workflow.json'
   ]
 };

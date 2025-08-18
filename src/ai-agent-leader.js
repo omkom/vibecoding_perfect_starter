@@ -136,7 +136,7 @@ class AIAgentLeader {
   }
 
   findOptimalAgent(role) {
-    for (const [id, agent] of this.agentCrew) {
+    for (const [, agent] of this.agentCrew) {
       if (agent.capabilities.includes(role) && agent.performance.score >= 90) {
         return agent;
       }
@@ -177,7 +177,7 @@ class AIAgentLeader {
     };
   }
 
-  assessTechnicalRisks(config) {
+  assessTechnicalRisks(_config) {
     return [
       'Integration complexity with existing systems',
       'Performance bottlenecks under enterprise load',
@@ -186,7 +186,7 @@ class AIAgentLeader {
     ];
   }
 
-  assessBusinessRisks(config) {
+  assessBusinessRisks(_config) {
     return [
       'Stakeholder expectation misalignment',
       'Resource allocation conflicts',
@@ -195,7 +195,7 @@ class AIAgentLeader {
     ];
   }
 
-  assessOperationalRisks(config) {
+  assessOperationalRisks(_config) {
     return [
       'Deployment failures in production environment',
       'Monitoring and alerting gaps',
@@ -204,7 +204,7 @@ class AIAgentLeader {
     ];
   }
 
-  planRiskMitigation(config) {
+  planRiskMitigation(_config) {
     return {
       'Integration complexity': 'Implement comprehensive testing and staged rollouts',
       'Performance bottlenecks': 'Establish performance benchmarks and continuous monitoring',
@@ -228,7 +228,7 @@ class AIAgentLeader {
     return execution;
   }
 
-  defineNextActions(project) {
+  defineNextActions(_project) {
     return [
       'Validate all requirements with meta AI analysis',
       'Assign optimal agents to critical path tasks',
@@ -257,7 +257,7 @@ class AIAgentLeader {
     };
   }
 
-  assessViability(requirements) {
+  assessViability(_requirements) {
     return {
       technical: 'high',
       business: 'high',
@@ -267,7 +267,7 @@ class AIAgentLeader {
     };
   }
 
-  recommendArchitecture(requirements) {
+  recommendArchitecture(_requirements) {
     return {
       pattern: 'microservices with AI orchestration',
       scalability: 'horizontal with auto-scaling',
@@ -277,7 +277,7 @@ class AIAgentLeader {
     };
   }
 
-  projectTimeline(requirements) {
+  projectTimeline(_requirements) {
     return {
       planning: '2 weeks',
       development: '8 weeks',
@@ -288,7 +288,7 @@ class AIAgentLeader {
     };
   }
 
-  calculateResources(requirements) {
+  calculateResources(_requirements) {
     return {
       team: 'cross-functional AI development team',
       infrastructure: 'enterprise cloud with AI acceleration',
@@ -297,7 +297,7 @@ class AIAgentLeader {
     };
   }
 
-  defineSuccessMetrics(requirements) {
+  defineSuccessMetrics(_requirements) {
     return {
       technical: ['99.9% uptime', '<100ms response time', '100% test coverage'],
       business: ['ROI > 300%', 'User satisfaction > 95%', 'Time-to-market reduction'],

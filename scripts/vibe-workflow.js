@@ -14,6 +14,7 @@ const COLORS = {
 
 const log = (message, color = COLORS.RESET) => {
   if (process.env.VIBE_CLEAN_MODE === 'true') {
+    // eslint-disable-next-line no-control-regex
     workflowLogger.info(message.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, ''));
   } else {
     console.log(`${color}${message}${COLORS.RESET}`);
