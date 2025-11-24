@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "conventional-commit-types": "^3.0.0",
-    "simple-git": "^3.22.0"
+    "simple-git": "^3.30.0"
   },
   "bin": {
     "vibe": "./scripts/vibe-cli.js"
